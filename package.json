@@ -1,0 +1,21 @@
+{
+  "name": "angkorstore-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AngkorStore monorepo: Laravel API and Next.js frontend",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.0",
+    "@commitlint/config-conventional": "^19.8.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.0",
+    "prettier": "^3.6.0",
+    "prettier-plugin-tailwindcss": "^0.7.0"
+  },
+  "lint-staged": {
+    "backend/**/*.php": "backend/vendor/bin/pint --config=backend/pint.json",
+    "frontend/**/*.{js,jsx,ts,tsx,json,css,md}": "prettier --write"
+  }
+}
