@@ -15,6 +15,11 @@ export function getApiBaseUrl(): string {
   );
 }
 
+/** Base URL that the browser uses. */
+export function getPublicApiBaseUrl(): string {
+  return process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
+}
+
 export class ApiError extends Error {
   readonly status: number;
   readonly body: unknown;
