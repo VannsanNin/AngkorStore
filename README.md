@@ -9,7 +9,7 @@ skeleton only. There are no business features yet.
 
 | Part | Technology |
 | --- | --- |
-| Backend | Laravel 12 REST API (PHP 8.4) |
+| Backend | Laravel 13 REST API (PHP 8.4) |
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
 | Database | MySQL 8.4 |
 | Cache and queues | Redis 7 |
@@ -54,13 +54,17 @@ Node.js, PHP, Composer and MySQL are not needed for the Docker setup.
    | Service | URL |
    | --- | --- |
    | Frontend | http://localhost:3000 |
-   | API | http://localhost:8000/api/v1 |
-   | API health | http://localhost:8000/api/v1/health |
+   | API | http://localhost:8001/api/v1 |
+   | API health | http://localhost:8001/api/v1/health |
    | Mailpit | http://localhost:8025 |
-   | MySQL | `localhost:3306` |
+   | MySQL | `localhost:3307` |
    | Redis | `localhost:6379` |
 
 The home page of the frontend shows the API health status.
+
+Host ports 8001 (API) and 3307 (MySQL) avoid common clashes with local
+services. If another service uses a port, change the left side of the mapping
+in `docker-compose.yml`.
 
 To stop the stack, press `Ctrl+C` or run `docker compose down`. Add `-v` to
 remove the database and Redis volumes.
