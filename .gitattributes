@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.js diff=javascript
+*.json diff=json
+*.md diff=markdown
+*.php diff=php
+*.ts diff=typescript
+*.tsx diff=typescript
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text
+
+/composer.lock -diff
+/package-lock.json -diff
