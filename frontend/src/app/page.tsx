@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { ApiError, getApiBaseUrl, getHealth } from "@/lib/api";
+import { ApiError, getHealth, getPublicApiBaseUrl } from "@/lib/api";
 import type { ApiSuccess, HealthChecks, HealthData } from "@/types/api";
 
 const CHECK_LABELS: Record<keyof HealthChecks, string> = {
@@ -29,7 +29,7 @@ export default function Home() {
       </Suspense>
 
       <footer className="text-sm text-zinc-500 dark:text-zinc-500">
-        API base URL: <code className="font-mono">{getApiBaseUrl()}</code>
+        API base URL: <code className="font-mono">{getPublicApiBaseUrl()}</code>
       </footer>
     </main>
   );
