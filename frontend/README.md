@@ -15,9 +15,9 @@ Open http://localhost:3000. The home page shows the status of
 
 ## Environment
 
-| Variable | Use |
-| --- | --- |
-| `NEXT_PUBLIC_API_URL` | API URL used by the browser |
-| `API_URL` | API URL used by server-side requests |
+| Variable              | Use                                  |
+| --------------------- | ------------------------------------ |
+| `NEXT_PUBLIC_API_URL` | API URL used by the browser          |
+| `API_URL`             | API URL used by server-side requests |
 
 Inside Docker Compose, `API_URL` is `http://backend:8000/api/v1`.
