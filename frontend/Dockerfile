@@ -3,7 +3,13 @@ FROM node:24-alpine
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+
+# Tailwind CSS uses lightningcss, whose native binary is an optional
+# dependency. npm treats optional downloads as best-effort, so verify the
+# binding before the image is used; otherwise the dev server fails at runtime.
+RUN npm ci --include=optional \
+    && (node -e "require('lightningcss')" \
+        || (npm ci --include=optional && node -e "require('lightningcss')"))
 
 COPY . .
 
