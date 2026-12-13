@@ -1,5 +1,8 @@
 # AngkorStore
 
+[![Backend CI](https://github.com/VannsanNin/AngkorStore/actions/workflows/backend.yml/badge.svg?branch=develop)](https://github.com/VannsanNin/AngkorStore/actions/workflows/backend.yml)
+[![Frontend CI](https://github.com/VannsanNin/AngkorStore/actions/workflows/frontend.yml/badge.svg?branch=develop)](https://github.com/VannsanNin/AngkorStore/actions/workflows/frontend.yml)
+
 AngkorStore is a B2C e-commerce website for Cambodia.
 
 This repository contains release **v0.1.0 (Foundation)**. It provides the project
@@ -93,6 +96,18 @@ npm run dev
 
 - [docs/api.md](docs/api.md) - API response format
 - [docs/database.md](docs/database.md) - database design and ERD
+
+## Continuous integration
+
+GitHub Actions runs on every pull request and on every push to `develop` and
+`main`.
+
+- **Backend CI** (`backend.yml`): installs PHP 8.4 and Composer dependencies,
+  checks MySQL and Redis connectivity, runs migrations, then Pint, Larastan
+  and PHPUnit.
+- **Frontend CI** (`frontend.yml`): installs Node.js 24 and npm dependencies,
+  then runs ESLint, Prettier check, TypeScript type checking and the Next.js
+  production build.
 
 ## Git workflow
 
