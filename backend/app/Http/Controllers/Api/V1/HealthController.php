@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Responses\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -23,16 +24,19 @@ class HealthController extends Controller
 
         $healthy = ! in_array('failed', $checks, true);
 
-        return response()->json([
-            'success' => $healthy,
-            'data' => [
-                'status' => $healthy ? 'ok' : 'unavailable',
-                'checks' => $checks,
-            ],
-            'meta' => [
-                'timestamp' => now()->toIso8601String(),
-            ],
-        ], $healthy ? 200 : 503);
+        if (! $healthy) {
+            return ApiResponse::error(
+                ApiResponse::SERVICE_UNAVAILABLE,
+                'One or more dependencies are unavailable.',
+                ['checks' => $checks],
+                503,
+            );
+        }
+
+        return ApiResponse::success([
+            'status' => 'ok',
+            'checks' => $checks,
+        ]);
     }
 
     /**

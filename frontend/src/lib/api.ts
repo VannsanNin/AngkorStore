@@ -1,4 +1,10 @@
-import type { ApiSuccess, HealthData } from "@/types/api";
+import {
+  isApiFailure,
+  isApiSuccess,
+  type ApiFailure,
+  type ApiSuccess,
+  type HealthData,
+} from "@/types/api";
 
 /**
  * Base URL of the Laravel API.
@@ -22,13 +28,23 @@ export function getPublicApiBaseUrl(): string {
 
 export class ApiError extends Error {
   readonly status: number;
-  readonly body: unknown;
+  readonly body: ApiFailure | null;
 
-  constructor(message: string, status: number, body: unknown) {
+  constructor(message: string, status: number, body: ApiFailure | null = null) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.body = body;
+  }
+
+  /** Machine-readable error code from the API envelope. */
+  get code(): string | null {
+    return this.body?.error.code ?? null;
+  }
+
+  /** Extra error context such as validation messages or health checks. */
+  get details(): ApiFailure["error"]["details"] {
+    return this.body?.error.details ?? null;
   }
 }
 
@@ -42,25 +58,35 @@ export async function apiGet<T>(path: string): Promise<ApiSuccess<T>> {
     response = await fetch(url, {
       headers: { Accept: "application/json" },
     });
-  } catch (error) {
+  } catch {
     throw new ApiError(
       `Cannot reach the API at ${url}. Is the backend running?`,
       0,
-      error,
+      null,
     );
   }
 
   const body: unknown = await response.json().catch(() => null);
 
   if (!response.ok) {
+    const failure = isApiFailure(body) ? body : null;
+
     throw new ApiError(
-      `The API returned HTTP ${response.status}.`,
+      failure?.error.message ?? `The API returned HTTP ${response.status}.`,
       response.status,
-      body,
+      failure,
     );
   }
 
-  return body as ApiSuccess<T>;
+  if (!isApiSuccess<T>(body)) {
+    throw new ApiError(
+      "The API returned an unexpected response.",
+      response.status,
+      null,
+    );
+  }
+
+  return body;
 }
 
 export function getHealth(): Promise<ApiSuccess<HealthData>> {
