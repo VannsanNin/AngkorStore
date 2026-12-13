@@ -42,9 +42,9 @@ class HealthTest extends TestCase
         $response
             ->assertStatus(503)
             ->assertJsonPath('success', false)
-            ->assertJsonPath('data.status', 'unavailable')
-            ->assertJsonPath('data.checks.database', 'failed')
-            ->assertJsonPath('data.checks.redis', 'ok');
+            ->assertJsonPath('error.code', 'SERVICE_UNAVAILABLE')
+            ->assertJsonPath('error.details.checks.database', 'failed')
+            ->assertJsonPath('error.details.checks.redis', 'ok');
     }
 
     public function test_health_endpoint_reports_redis_failure(): void
@@ -57,7 +57,8 @@ class HealthTest extends TestCase
         $response
             ->assertStatus(503)
             ->assertJsonPath('success', false)
-            ->assertJsonPath('data.checks.database', 'ok')
-            ->assertJsonPath('data.checks.redis', 'failed');
+            ->assertJsonPath('error.code', 'SERVICE_UNAVAILABLE')
+            ->assertJsonPath('error.details.checks.database', 'ok')
+            ->assertJsonPath('error.details.checks.redis', 'failed');
     }
 }
