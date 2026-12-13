@@ -595,3 +595,97 @@ erDiagram
   public.
 - `is_verified_purchase` is set when `order_item_id` is present.
 - Indexes: `(product_id, status, created_at)`, `(user_id, created_at)`.
+
+## Referential actions
+
+| Parent | Child | On delete |
+| --- | --- | --- |
+| `users` | `addresses`, `carts`, `reviews` | `CASCADE` |
+| `users` | `orders`, `coupon_redemptions`, `order_status_history` | `SET NULL` |
+| `roles` | `role_user` | `CASCADE` |
+| `users` | `role_user` | `CASCADE` |
+| `product_categories` | `product_categories` | `SET NULL` |
+| `product_categories` | `products` | `SET NULL` |
+| `products` | `product_variants`, `reviews` | `CASCADE` |
+| `product_variants` | `stock_items`, `stock_movements` | `CASCADE` |
+| `product_variants` | `cart_items`, `order_items`, `reviews` | `SET NULL` |
+| `carts` | `cart_items` | `CASCADE` |
+| `coupons` | `carts`, `orders` | `SET NULL` |
+| `coupons` | `coupon_redemptions` | `CASCADE` |
+| `orders` | `order_items`, `order_addresses`, `order_status_history`, `payments`, `deliveries` | `CASCADE` |
+| `orders` | `coupon_redemptions` | `CASCADE` |
+| `payments` | `refunds` | `CASCADE` |
+| `deliveries` | `delivery_events` | `CASCADE` |
+| `order_items` | `reviews` | `SET NULL` |
+
+Products, variants, addresses and users are soft deleted where history must be
+preserved, so cascades rarely run in production.
+
+## Lifecycles
+
+**Order**
+
+`pending` → `confirmed` → `processing` → `shipped` → `delivered`
+
+Any state before `shipped` may move to `cancelled`. A delivered or cancelled
+order may move to `refunded` after a successful refund. Every transition writes
+a row in `order_status_history`.
+
+**Payment**
+
+`pending` → `authorized` → `paid`
+
+`pending` or `authorized` may become `failed`. `paid` may become `refunded` or
+`partially_refunded`. Cash on delivery stays `pending` until the courier
+collects the money.
+
+**Delivery**
+
+`pending` → `assigned` → `picked_up` → `in_transit` → `out_for_delivery` →
+`delivered`
+
+`failed` and `returned` are terminal branches. Each update appends to
+`delivery_events`.
+
+**Stock reservation**
+
+1. Adding an item to a cart does not reserve stock.
+2. Checkout starts a database transaction.
+3. The service locks the `stock_items` row with `SELECT ... FOR UPDATE`.
+4. It checks available stock and increments `quantity_reserved`.
+5. It writes a negative `stock_movements` row of type `reservation`.
+6. On payment success, `quantity_on_hand` and `quantity_reserved` both
+   decrease and a `sale` movement is written.
+7. On cancellation or expiry, `quantity_reserved` decreases and a `release`
+   movement is written.
+
+## Indexing guidelines
+
+- Every foreign key gets an index, either explicitly or through a composite
+  key.
+- Product listing: `(status, published_at)` and `category_id`.
+- Variant lookup by SKU is a unique index.
+- Stock reconciliation: `(variant_id, created_at)` on `stock_movements`.
+- Order history: `(user_id, created_at)` and `(status, created_at)`.
+- Coupon checks: `(user_id, coupon_id)` on `coupon_redemptions`.
+- Review listing: `(product_id, status, created_at)`.
+- Avoid indexing free-text columns; add a full-text index on product names and
+  descriptions only when search is implemented.
+
+## Open decisions for later releases
+
+- Whether to keep prices in USD only or to store both USD and KHR amounts.
+- Which payment gateways to integrate first (ABA PayWay, Wing, KHQR or cash on
+  delivery).
+- Whether stock is reserved at cart, checkout or payment time. This design
+  reserves at checkout.
+- Whether reviews require moderation before publication. This design defaults
+  to `pending`.
+- Multi-warehouse stock. The current model assumes one stock pool per variant
+  and would add a `warehouses` table plus a `warehouse_id` on stock tables.
+
+## Not part of v0.1.0
+
+No business migration, model, seeder or factory is created from this document
+in release v0.1.0. The next release will turn these tables into Laravel
+migrations with foreign keys, indexes and tests.
