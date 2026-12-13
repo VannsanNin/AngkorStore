@@ -368,3 +368,230 @@ erDiagram
         datetime updated_at
     }
 ```
+
+## Table notes
+
+### Identity and access
+
+**USERS**
+
+- `email` is unique and nullable; `phone` is unique and required, because
+  Cambodian customers often register with a phone number first.
+- At least one of `email` or `phone` must be present. This is an application
+  rule because MySQL unique indexes allow multiple `NULL` values.
+- `password` stores a hash and is nullable for future social or OTP-only login.
+- `status` is one of `active`, `suspended` or `pending`.
+- `deleted_at` enables soft deletion without breaking orders and reviews.
+- Indexes: `email`, `phone`, `status`.
+
+**ROLES**
+
+- RBAC lookup table seeded with `admin`, `staff` and `customer`.
+- `slug` is unique and is the stable identifier used in code.
+
+**ROLE_USER**
+
+- Many-to-many pivot between users and roles with a composite primary key
+  (`user_id`, `role_id`).
+- `ON DELETE CASCADE` from both sides. A user always keeps at least the
+  `customer` role; this is enforced in the application.
+
+**ADDRESSES**
+
+- Belongs to a user. `ON DELETE CASCADE` because an address has no meaning
+  without its owner.
+- `is_default_shipping` and `is_default_billing` are application-managed flags;
+  only one of each may be true per user.
+- `country_code` defaults to `KH`. Province, district, commune and village are
+  stored separately to support Cambodian shipping zones.
+- Index: `(user_id, is_default_shipping)`.
+
+### Catalog and inventory
+
+**PRODUCT_CATEGORIES**
+
+- Self-referencing tree through `parent_id` (`ON DELETE SET NULL`), intended
+  for two or three levels (for example *Fashion > Men > Shirts*).
+- `slug` is unique. `position` controls display order among siblings.
+- `is_active` hides a category without deleting it.
+
+**PRODUCTS**
+
+- Belongs to a category through `category_id` (`ON DELETE SET NULL`).
+- `slug` is unique. `status` is `draft`, `active` or `archived`.
+- Product-level content lives here; price and stock live on variants.
+- `deleted_at` soft deletes products that already appear on orders.
+- Indexes: `(status, published_at)`, `category_id`.
+
+**PRODUCT_VARIANTS**
+
+- Belongs to a product (`ON DELETE CASCADE`).
+- `sku` is unique. `price` must be greater than or equal to zero.
+- `option_values` is JSON such as `{"size":"M","color":"Red"}`. The same
+  option set should not repeat within one product; enforce with a generated
+  hash column or an application rule.
+- `currency` defaults to `USD`. KHR is converted for display only.
+- `is_active` allows disabling one variant without touching the product.
+
+**STOCK_ITEMS**
+
+- Exactly one row per variant, enforced by a unique `variant_id`.
+- `quantity_on_hand` and `quantity_reserved` must be non-negative, and
+  `quantity_reserved` must never exceed `quantity_on_hand`.
+- Available stock is `quantity_on_hand - quantity_reserved`.
+- `low_stock_threshold` drives back-office alerts.
+
+**STOCK_MOVEMENTS**
+
+- Append-only ledger. Rows are never updated or deleted.
+- `quantity` is signed: positive for receipts and returns, negative for sales,
+  reservations and write-offs.
+- `type` is `receipt`, `sale`, `reservation`, `release`, `return` or
+  `adjustment`.
+- `reference_type` and `reference_id` point at the source document, for
+  example an order or a manual adjustment.
+- `user_id` is nullable for system-generated movements.
+- Index: `(variant_id, created_at)`.
+
+### Shopping
+
+**CARTS**
+
+- `user_id` is nullable so guests can shop before signing in.
+- `session_id` identifies a guest cart and is indexed.
+- `coupon_id` is nullable and set to `NULL` if the coupon is deleted.
+- `status` is `active`, `converted`, `abandoned` or `expired`.
+- `expires_at` lets a scheduled job release abandoned carts and their stock
+  reservations.
+- Application rule: at most one `active` cart per user and per session.
+
+**CART_ITEMS**
+
+- Unique `(cart_id, variant_id)` so a variant is added once and its quantity is
+  increased instead of duplicated.
+- `quantity` must be greater than zero.
+- `unit_price` is a snapshot used to detect price changes before checkout.
+- `ON DELETE CASCADE` from the cart; variants are soft deleted, so the
+  restriction protects historical rows.
+
+**COUPONS**
+
+- `code` is unique and stored in upper case.
+- `type` is `percentage` or `fixed`. `value` is a percentage for the former and
+  an amount for the latter.
+- `minimum_order_amount` and `maximum_discount` are optional guard rails.
+- `usage_limit` limits total redemptions; `usage_limit_per_user` limits each
+  customer. `times_used` is maintained transactionally.
+- `starts_at` and `ends_at` define the validity window; `is_active` is a manual
+  switch.
+- Index: `(is_active, starts_at, ends_at)`.
+
+**COUPON_REDEMPTIONS**
+
+- One row per coupon use. Unique `(coupon_id, order_id)` prevents counting the
+  same order twice.
+- `user_id` is nullable for guest checkout. `order_id` cascades on delete.
+- Index: `(user_id, coupon_id)` for per-customer limit checks.
+
+### Orders
+
+**ORDERS**
+
+- `number` is a human-readable unique reference such as
+  `AS-20261213-000123`.
+- `user_id` is nullable for guest checkout and becomes `NULL` if the account is
+  deleted; order history must remain intact.
+- `coupon_id` is nullable and set to `NULL` if the coupon is removed.
+- `status`: `pending`, `confirmed`, `processing`, `shipped`, `delivered`,
+  `cancelled` or `refunded`.
+- Money columns (`subtotal`, `discount_total`, `shipping_total`, `tax_total`,
+  `grand_total`) are stored in the order currency, normally USD.
+- `customer_email` and `customer_phone` are snapshots independent of the user
+  profile.
+- Indexes: `(user_id, created_at)`, `(status, created_at)`.
+
+**ORDER_ITEMS**
+
+- Belongs to an order (`ON DELETE CASCADE`).
+- `product_name`, `variant_name`, `sku`, `unit_price`, `line_total` and
+  `discount_total` are snapshots. Renaming or repricing a product later must
+  not change an old order.
+- `variant_id` is nullable so a deleted variant does not destroy history.
+- Index: `order_id`.
+
+**ORDER_ADDRESSES**
+
+- Stores shipping and billing address snapshots with `type` set to `shipping`
+  or `billing`.
+- Unique `(order_id, type)`.
+- Kept separate from `ADDRESSES` because customers edit or delete saved
+  addresses after ordering.
+- `ON DELETE CASCADE` from the order.
+
+**ORDER_STATUS_HISTORY**
+
+- Append-only audit trail of status transitions.
+- `changed_by` is nullable for system transitions and set to `NULL` when a
+  staff account is deleted.
+- `from_status` is nullable for the first transition.
+- Index: `(order_id, created_at)`.
+
+### Payments
+
+**PAYMENTS**
+
+- Belongs to an order. An order may have several attempts, so the relation is
+  one-to-many.
+- `provider` is `aba_payway`, `wing`, `khqr`, `cod` or a future gateway.
+- `method` is `card`, `bank_transfer`, `wallet`, `qr` or `cash`.
+- `status`: `pending`, `authorized`, `paid`, `failed`, `refunded` or
+  `partially_refunded`.
+- `transaction_id` is unique when present; `provider_reference` stores the
+  gateway's own identifier.
+- `paid_at` and `failure_reason` support reconciliation.
+- Index: `(order_id, status)`.
+
+**REFUNDS**
+
+- Belongs to a payment (`ON DELETE CASCADE`).
+- `amount` must not exceed the payment amount; this is enforced in the
+  application inside a transaction.
+- `status`: `pending`, `processing`, `completed` or `failed`.
+- `provider_reference` links the refund to the gateway record.
+
+### Deliveries
+
+**DELIVERIES**
+
+- Belongs to an order (`ON DELETE CASCADE`). Split shipments are supported by
+  allowing several deliveries per order.
+- `carrier` stores the logistics partner, for example a local courier or
+  Cambodia Post.
+- `status`: `pending`, `assigned`, `picked_up`, `in_transit`,
+  `out_for_delivery`, `delivered`, `failed` or `returned`.
+- `tracking_number` is nullable until the carrier assigns one.
+- `shipping_fee`, `estimated_delivery_at`, `shipped_at` and `delivered_at`
+  support customer tracking and reconciliation.
+- Index: `(order_id, status)`.
+
+**DELIVERY_EVENTS**
+
+- Append-only tracking timeline for a delivery.
+- `status`, `description`, `location` and `occurred_at` are supplied by the
+  carrier or by staff.
+- Index: `(delivery_id, occurred_at)`.
+
+### Reviews
+
+**REVIEWS**
+
+- `product_id` is required; `variant_id` is optional when the review is about a
+  specific option.
+- `user_id` is required. Deleting a user cascades their reviews.
+- `order_item_id` is optional and unique when present. It proves a verified
+  purchase and prevents reviewing the same line twice.
+- `rating` is an integer from 1 to 5.
+- `status` is `pending`, `approved` or `rejected`; only approved reviews are
+  public.
+- `is_verified_purchase` is set when `order_item_id` is present.
+- Indexes: `(product_id, status, created_at)`, `(user_id, created_at)`.
