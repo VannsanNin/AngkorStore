@@ -31,5 +31,8 @@ fi
 echo "Running database migrations..."
 php artisan migrate --force
 
+echo "Seeding the database on first boot..."
+php artisan app:seed-if-empty
+
 echo "Starting the API on port 8000..."
 exec php artisan serve --host=0.0.0.0 --port=8000

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Responses\ApiResponse;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
@@ -23,7 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'role' => EnsureUserHasRole::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $shouldReturnJson = static fn (Request $request): bool => $request->is('api/*') || $request->expectsJson();
@@ -126,8 +129,17 @@ return Application::configure(basePath: dirname(__DIR__))
             $status = $exception->getStatusCode();
             $message = $exception->getMessage();
 
+            $code = match ($status) {
+                401 => ApiResponse::UNAUTHENTICATED,
+                403 => ApiResponse::FORBIDDEN,
+                404 => ApiResponse::NOT_FOUND,
+                405 => ApiResponse::METHOD_NOT_ALLOWED,
+                429 => ApiResponse::TOO_MANY_REQUESTS,
+                default => ApiResponse::HTTP_ERROR,
+            };
+
             return ApiResponse::error(
-                ApiResponse::HTTP_ERROR,
+                $code,
                 $message !== '' ? $message : 'The request could not be completed.',
                 status: $status,
             );

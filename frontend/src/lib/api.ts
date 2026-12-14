@@ -46,6 +46,101 @@ export class ApiError extends Error {
   get details(): ApiFailure["error"]["details"] {
     return this.body?.error.details ?? null;
   }
+
+  /** Field errors keyed by name, when the API returned validation details. */
+  get fieldErrors(): Record<string, string[]> {
+    const details = this.details;
+
+    if (
+      details === null ||
+      typeof details !== "object" ||
+      Array.isArray(details)
+    ) {
+      return {};
+    }
+
+    const errors: Record<string, string[]> = {};
+
+    for (const [field, messages] of Object.entries(details)) {
+      if (
+        Array.isArray(messages) &&
+        messages.every((message) => typeof message === "string")
+      ) {
+        errors[field] = messages as string[];
+      }
+    }
+
+    return errors;
+  }
+}
+
+export interface ApiRequestOptions {
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  body?: unknown;
+  token?: string | null;
+  headers?: Record<string, string>;
+  signal?: AbortSignal;
+}
+
+/** Send a JSON request and return the success envelope. */
+export async function apiRequest<T>(
+  path: string,
+  options: ApiRequestOptions = {},
+): Promise<ApiSuccess<T>> {
+  const url = `${getPublicApiBaseUrl()}${path}`;
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    ...options.headers,
+  };
+
+  if (options.token) {
+    headers.Authorization = `Bearer ${options.token}`;
+  }
+
+  if (options.body !== undefined) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  let response: Response;
+
+  try {
+    response = await fetch(url, {
+      method: options.method ?? "GET",
+      headers,
+      body:
+        options.body === undefined ? undefined : JSON.stringify(options.body),
+      signal: options.signal,
+      cache: "no-store",
+    });
+  } catch {
+    throw new ApiError(
+      `Cannot reach the API at ${url}. Is the backend running?`,
+      0,
+      null,
+    );
+  }
+
+  const body: unknown = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    const failure = isApiFailure(body) ? body : null;
+
+    throw new ApiError(
+      failure?.error.message ?? `The API returned HTTP ${response.status}.`,
+      response.status,
+      failure,
+    );
+  }
+
+  if (!isApiSuccess<T>(body)) {
+    throw new ApiError(
+      "The API returned an unexpected response.",
+      response.status,
+      null,
+    );
+  }
+
+  return body;
 }
 
 /** GET a JSON endpoint and return the success envelope. */
@@ -91,4 +186,28 @@ export async function apiGet<T>(path: string): Promise<ApiSuccess<T>> {
 
 export function getHealth(): Promise<ApiSuccess<HealthData>> {
   return apiGet<HealthData>("/health");
+}
+
+/** Build a query string, dropping empty values. */
+export function toQuery(
+  params: Record<string, string | number | boolean | undefined | null>,
+): string {
+  const search = new URLSearchParams();
+
+  for (const [key, value] of Object.entries(params)) {
+    if (
+      value === undefined ||
+      value === null ||
+      value === "" ||
+      value === false
+    ) {
+      continue;
+    }
+
+    search.set(key, String(value));
+  }
+
+  const query = search.toString();
+
+  return query === "" ? "" : `?${query}`;
 }
