@@ -26,7 +26,7 @@ class AuditLogController extends Controller
             'changes' => $log->changes,
             'user' => $log->user?->only(['id', 'name', 'email']),
             'ip_address' => $log->ip_address,
-            'created_at' => $log->created_at?->toIso8601String(),
+            'created_at' => $log->created_at,
         ]);
     }
 }

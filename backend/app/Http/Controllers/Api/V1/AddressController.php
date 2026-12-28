@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Responses\ApiResponse;
-use App\Models\Address;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -23,7 +22,7 @@ class AddressController extends Controller
         $data = $this->validated($request);
         $user = $request->user();
 
-        $address = DB::transaction(function () use ($user, $data): Address {
+        $address = DB::transaction(function () use ($user, $data) {
             if (! empty($data['is_default_shipping'])) {
                 $user->addresses()->update(['is_default_shipping' => false]);
             }
