@@ -65,22 +65,53 @@ function ProductsBrowser() {
   const query = useMemo(() => buildQuery(searchParams), [searchParams]);
   const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
 
-  const { data: categories } = useApi<Category[]>("/categories");
-  const { data: brands } = useApi<Brand[]>("/brands");
-  const {
-    data: products,
-    meta,
-    loading,
-    error,
-    reload,
-  } = useApi<Product[]>(`/products${query}`);
+  // Categories and brands use useApi (these seem to work)
+  const { data: categories } = useApi<Category[]>("/categories", {
+    enabled: true,
+  });
+  const { data: brands } = useApi<Brand[]>("/brands", { enabled: true });
+
+  // Products use direct fetch to avoid auth state blocking
+  const [products, setProducts] = useState<Product[] | null>(null);
+  const [productsMeta, setProductsMeta] = useState<{
+    pagination: { total: number; last_page: number };
+  } | null>(null);
+  const [productsLoading, setProductsLoading] = useState(true);
+  const [productsError, setProductsError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const abortController = new AbortController();
+
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
+    fetch(`${apiUrl}/products${query}`, {
+      signal: abortController.signal,
+      cache: "no-store",
+    })
+      .then((res) => res.json())
+      .then((json) => {
+        if (abortController.signal.aborted) return;
+        setProducts(json.data ?? []);
+        setProductsMeta(json.meta ?? null);
+        setProductsLoading(false);
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setProductsError(
+          err instanceof Error ? err.message : "Failed to load products",
+        );
+        setProductsLoading(false);
+      });
+
+    return () => abortController.abort();
+  }, [query]);
 
   useEffect(() => {
     setFilters(readFilters(searchParams));
   }, [searchParams]);
 
-  const pagination = meta?.pagination;
-  const total = pagination?.total ?? products?.length ?? 0;
+  const pagination = productsMeta?.pagination;
+  const total = pagination?.total ?? (products ?? []).length ?? 0;
 
   function push(
     next: Record<string, string | undefined>,
@@ -124,11 +155,18 @@ function ProductsBrowser() {
   }
 
   const activeFilters = [
-    searchParams.get("q") ? `“${searchParams.get("q")}”` : null,
+    searchParams.get("q") ? searchParams.get("q") : null,
     searchParams.get("category"),
     searchParams.get("brand"),
     searchParams.get("in_stock") ? t("products.in_stock") : null,
   ].filter(Boolean) as string[];
+
+  function reloadProducts(): void {
+    setProducts(null);
+    setProductsMeta(null);
+    setProductsLoading(true);
+    setProductsError(null);
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
@@ -143,7 +181,7 @@ function ProductsBrowser() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 sm:text-3xl">
             {searchParams.get("q")
-              ? `“${searchParams.get("q")}”`
+              ? searchParams.get("q")
               : t("products.title")}
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -299,7 +337,7 @@ function ProductsBrowser() {
                       min_price: event.target.value,
                     }))
                   }
-                  className={inputClass}
+                  className={`${inputClass}`}
                 />
                 <input
                   type="number"
@@ -315,7 +353,7 @@ function ProductsBrowser() {
                       max_price: event.target.value,
                     }))
                   }
-                  className={inputClass}
+                  className={`${inputClass}`}
                 />
               </div>
             </div>
@@ -373,17 +411,20 @@ function ProductsBrowser() {
         </aside>
 
         <section aria-live="polite">
-          {error ? (
+          {productsError ? (
             <ErrorState
-              message={error}
-              onRetry={reload}
+              message={productsError}
+              onRetry={reloadProducts}
               retryLabel={t("common.retry")}
             />
           ) : null}
 
-          {loading && !products ? <GridSkeleton count={9} /> : null}
+          {productsLoading && !products ? <GridSkeleton count={9} /> : null}
 
-          {!loading && !error && products && products.length === 0 ? (
+          {!productsLoading &&
+          !productsError &&
+          products &&
+          products.length === 0 ? (
             <EmptyState
               title={t("products.empty")}
               hint={t("products.empty_hint")}

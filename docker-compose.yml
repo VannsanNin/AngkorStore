@@ -93,7 +93,9 @@ services:
       backend:
         condition: service_healthy
     environment:
+      # Browser-reachable URL: Docker publishes backend port 8000 on host 8001.
       NEXT_PUBLIC_API_URL: http://localhost:8001/api/v1
+      # Server-side URL: backend service name resolves inside the Docker network.
       API_URL: http://backend:8000/api/v1
       WATCHPACK_POLLING: "true"
     ports:

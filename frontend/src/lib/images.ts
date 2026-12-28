@@ -1,11 +1,5 @@
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
-
-/** Origin that serves uploaded files, derived from the API URL. */
-export const assetBase = API_BASE.replace(/\/api\/v1\/?$/, "").replace(
-  /\/$/,
-  "",
-);
+/** Base URL for uploaded files (images, banners, product photos). */
+export const assetBase = "http://localhost:8001";
 
 /** Resolve a stored image path to a browser-usable URL. */
 export function imageUrl(path: string | null | undefined): string | null {
