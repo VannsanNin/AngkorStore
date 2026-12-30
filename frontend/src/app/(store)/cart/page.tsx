@@ -42,7 +42,7 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16">
-        <h1 className="mb-6 text-2xl font-black tracking-tight text-zinc-900">
+        <h1 className="mb-6 text-2xl font-black tracking-tight text-primary">
           {t("cart.title")}
         </h1>
         <EmptyState title={t("cart.empty")} hint={t("cart.empty_hint")}>
@@ -71,10 +71,10 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
-      <h1 className="text-2xl font-black tracking-tight text-zinc-900 sm:text-3xl">
+      <h1 className="text-2xl font-black tracking-tight text-primary sm:text-3xl">
         {t("cart.title")}
       </h1>
-      <p className="mt-1 text-sm text-zinc-600">
+      <p className="text-muted mt-1 text-sm">
         {cart?.item_count ?? 0}{" "}
         {cart?.item_count === 1 ? t("cart.item") : t("cart.items")}
       </p>
@@ -90,7 +90,7 @@ export default function CartPage() {
             return (
               <article
                 key={item.id}
-                className="flex gap-3 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4"
+                className="flex gap-3 rounded-xl border border-border bg-surface p-3 shadow-sm sm:gap-4 sm:p-4"
               >
                 <Link
                   href={
@@ -98,7 +98,7 @@ export default function CartPage() {
                       ? `/products/${item.product.slug}`
                       : "/products"
                   }
-                  className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-zinc-100 sm:h-24 sm:w-24"
+                  className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-background sm:h-24 sm:w-24"
                 >
                   {item.product?.image ? (
                     <Image
@@ -114,24 +114,24 @@ export default function CartPage() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h2 className="line-clamp-2 text-sm font-semibold text-zinc-900">
+                      <h2 className="line-clamp-2 text-sm font-semibold text-primary">
                         <Link
                           href={
                             item.product
                               ? `/products/${item.product.slug}`
                               : "/products"
                           }
-                          className="hover:text-emerald-700"
+                          className="hover:text-accent-hover"
                         >
                           {name}
                         </Link>
                       </h2>
                       {item.variant?.name ? (
-                        <p className="mt-0.5 text-xs text-zinc-500">
+                        <p className="text-muted mt-0.5 text-xs">
                           {item.variant.name}
                         </p>
                       ) : null}
-                      <p className="mt-0.5 text-xs text-zinc-400">
+                      <p className="text-muted mt-0.5 text-xs">
                         {item.variant?.sku}
                       </p>
                     </div>
@@ -139,21 +139,21 @@ export default function CartPage() {
                       type="button"
                       onClick={() => removeItem(item.id)}
                       disabled={mutating}
-                      className="text-xs font-medium text-red-600 hover:text-red-700"
+                      className="text-xs font-medium text-error hover:text-error"
                     >
                       {t("cart.remove")}
                     </button>
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
-                    <div className="flex items-center rounded-lg border border-zinc-300 bg-white">
+                    <div className="flex items-center rounded-lg border border-border bg-surface">
                       <button
                         type="button"
                         onClick={() =>
                           updateItem(item.id, Math.max(1, item.quantity - 1))
                         }
                         disabled={mutating || item.quantity <= 1}
-                        className="px-2 py-1 text-zinc-600 disabled:opacity-40"
+                        className="text-muted px-2 py-1 disabled:opacity-40"
                         aria-label="Decrease quantity"
                       >
                         −
@@ -167,7 +167,7 @@ export default function CartPage() {
                           updateItem(item.id, Math.min(max, item.quantity + 1))
                         }
                         disabled={mutating || item.quantity >= max}
-                        className="px-2 py-1 text-zinc-600 disabled:opacity-40"
+                        className="text-muted px-2 py-1 disabled:opacity-40"
                         aria-label="Increase quantity"
                       >
                         +
@@ -186,23 +186,21 @@ export default function CartPage() {
               ← {t("cart.continue")}
             </Link>
             {mutating ? (
-              <span className="text-xs text-zinc-500">
-                {t("common.loading")}
-              </span>
+              <span className="text-muted text-xs">{t("common.loading")}</span>
             ) : null}
           </div>
         </section>
 
         <aside aria-label={t("checkout.summary")} className="space-y-4">
-          <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-            <h2 className="text-lg font-bold text-zinc-900">
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+            <h2 className="text-lg font-bold text-primary">
               {t("checkout.summary")}
             </h2>
 
             <form onSubmit={handleCoupon} className="mt-4">
               <label
                 htmlFor="coupon"
-                className="text-sm font-medium text-zinc-700"
+                className="text-muted text-sm font-medium"
               >
                 {t("cart.coupon")}
               </label>
@@ -223,21 +221,21 @@ export default function CartPage() {
                 </button>
               </div>
               {couponError ? (
-                <p className="mt-2 text-xs text-red-600" role="alert">
+                <p className="mt-2 text-xs text-error" role="alert">
                   {couponError}
                 </p>
               ) : null}
             </form>
 
             {cart?.coupon ? (
-              <div className="mt-3 flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-2 text-sm">
-                <span className="font-medium text-emerald-800">
+              <div className="mt-3 flex items-center justify-between rounded-lg bg-accent/10 px-3 py-2 text-sm">
+                <span className="font-medium text-accent">
                   {cart.coupon.code}
                 </span>
                 <button
                   type="button"
                   onClick={() => removeCoupon()}
-                  className="text-xs font-semibold text-emerald-800 underline"
+                  className="text-xs font-semibold text-accent underline"
                 >
                   {t("cart.remove_coupon")}
                 </button>
@@ -254,7 +252,7 @@ export default function CartPage() {
                   <Row
                     label={t("cart.discount")}
                     value={`− ${money(summary.discount)}`}
-                    tone="emerald"
+                    tone="success"
                   />
                 ) : null}
                 <Row
@@ -266,7 +264,7 @@ export default function CartPage() {
                   }
                 />
                 <Row label={t("cart.tax")} value={money(summary.tax)} />
-                <div className="border-t border-zinc-200 pt-3">
+                <div className="border-t border-border pt-3">
                   <Row
                     label={t("cart.total")}
                     value={money(summary.total)}
@@ -275,21 +273,19 @@ export default function CartPage() {
                 </div>
               </dl>
             ) : (
-              <p className="mt-4 text-sm text-zinc-500">
-                {t("common.loading")}
-              </p>
+              <p className="text-muted mt-4 text-sm">{t("common.loading")}</p>
             )}
 
             <Link href="/checkout" className={`${buttonPrimary} mt-5 w-full`}>
               {t("cart.checkout")}
             </Link>
-            <p className="mt-2 text-center text-xs text-zinc-500">
+            <p className="text-muted mt-2 text-center text-xs">
               {t("home.trust.payment_text")}
             </p>
           </div>
 
           {summary?.shipping === 0 ? null : (
-            <p className="rounded-lg bg-amber-50 px-4 py-3 text-xs text-amber-800">
+            <p className="rounded-lg bg-accent/10 px-4 py-3 text-xs text-accent">
               {t("home.trust.delivery_text")}
             </p>
           )}
@@ -308,15 +304,15 @@ function Row({
   label: string;
   value: string;
   bold?: boolean;
-  tone?: "emerald";
+  tone?: "success";
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <dt className={bold ? "font-bold text-zinc-900" : "text-zinc-600"}>
+      <dt className={bold ? "font-bold text-primary" : "text-muted"}>
         {label}
       </dt>
       <dd
-        className={`${bold ? "text-base font-bold text-zinc-900" : tone === "emerald" ? "font-medium text-emerald-700" : "text-zinc-900"}`}
+        className={`${bold ? "text-base font-bold text-primary" : tone === "success" ? "font-medium text-success" : "text-primary"}`}
       >
         {value}
       </dd>

@@ -272,17 +272,17 @@ export default function AdminBannersPage() {
                 onChange={(event) =>
                   setDraft({ ...draft, image: event.target.files?.[0] ?? null })
                 }
-                className="block w-full text-sm text-zinc-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
+                className="text-muted block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
               />
             </AdminField>
-            <label className="flex items-center gap-2 text-sm text-zinc-700">
+            <label className="flex items-center gap-2 text-sm text-primary">
               <input
                 type="checkbox"
                 checked={draft.is_active}
                 onChange={(event) =>
                   setDraft({ ...draft, is_active: event.target.checked })
                 }
-                className="h-4 w-4 rounded border-zinc-300 text-emerald-700"
+                className="h-4 w-4 rounded border-border text-accent-hover"
               />
               Active
             </label>
@@ -307,7 +307,7 @@ export default function AdminBannersPage() {
           {data.map((banner) => (
             <article
               key={banner.id}
-              className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm"
+              className="overflow-hidden rounded-xl border border-zinc-200 bg-surface shadow-sm"
             >
               <div className="relative aspect-[16/7] bg-zinc-100">
                 {banner.image_path ? (
@@ -326,7 +326,7 @@ export default function AdminBannersPage() {
               </div>
               <div className="p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="truncate font-semibold text-zinc-900">
+                  <p className="truncate font-semibold text-primary">
                     {banner.title}
                   </p>
                   <Badge tone={banner.is_active ? "emerald" : "zinc"}>
@@ -334,7 +334,7 @@ export default function AdminBannersPage() {
                   </Badge>
                 </div>
                 {banner.subtitle ? (
-                  <p className="mt-0.5 line-clamp-1 text-xs text-zinc-500">
+                  <p className="text-muted mt-0.5 line-clamp-1 text-xs">
                     {banner.subtitle}
                   </p>
                 ) : null}
@@ -342,7 +342,7 @@ export default function AdminBannersPage() {
                   <button
                     type="button"
                     onClick={() => edit(banner)}
-                    className="text-xs font-semibold text-emerald-700 hover:underline"
+                    className="text-xs font-semibold text-accent-hover hover:underline"
                   >
                     Edit
                   </button>

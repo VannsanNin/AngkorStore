@@ -1,23 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf9;
-  --foreground: #18181b;
+  --background: #faf8f5;
+  --foreground: #1a1a1a;
+  --color-primary: #1a1a1a;
+  --color-accent: #b5533c;
+  --color-accent-hover: #9a4430;
+  --color-background: #faf8f5;
+  --color-surface: #ffffff;
+  --color-text-muted: #6b6b6b;
+  --color-border: #e8e2da;
+  --color-success: #2e7d52;
+  --color-error: #c62828;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-surface: var(--color-surface);
+  --color-text-muted: var(--color-text-muted);
+  --color-border: var(--color-border);
+  --color-success: var(--color-success);
+  --color-error: var(--color-error);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-brand-50: #ecfdf5;
-  --color-brand-100: #d1fae5;
-  --color-brand-200: #a7f3d0;
-  --color-brand-500: #10b981;
-  --color-brand-600: #059669;
-  --color-brand-700: #047857;
-  --color-brand-800: #065f46;
-  --color-brand-900: #064e3b;
 }
 
 body {
@@ -29,12 +38,12 @@ body {
 }
 
 ::selection {
-  background: #a7f3d0;
-  color: #064e3b;
+  background: #b5533c40;
+  color: #1a1a1a;
 }
 
 :focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid #b5533c;
   outline-offset: 2px;
 }
 

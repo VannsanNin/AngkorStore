@@ -178,12 +178,12 @@ function ProductsBrowser() {
 
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-zinc-900 sm:text-3xl">
+          <h1 className="text-2xl font-black tracking-tight text-primary sm:text-3xl">
             {searchParams.get("q")
               ? searchParams.get("q")
               : t("products.title")}
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="text-muted mt-1 text-sm">
             {t("products.results", { count: total })}
           </p>
         </div>
@@ -228,7 +228,7 @@ function ProductsBrowser() {
           {activeFilters.map((label) => (
             <span
               key={label}
-              className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800"
+              className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent"
             >
               {label}
             </span>
@@ -236,7 +236,7 @@ function ProductsBrowser() {
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs font-semibold text-zinc-500 underline"
+            className="text-muted text-xs font-semibold underline"
           >
             {t("products.reset")}
           </button>
@@ -250,7 +250,7 @@ function ProductsBrowser() {
         >
           <form
             onSubmit={applyFilters}
-            className="space-y-5 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm"
+            className="space-y-5 rounded-xl border border-border bg-surface p-4 shadow-sm"
           >
             <div>
               <label htmlFor="filter-q" className={labelClass}>

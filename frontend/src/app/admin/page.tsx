@@ -35,14 +35,14 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black tracking-tight text-zinc-900">
+        <h1 className="text-2xl font-black tracking-tight text-primary">
           Dashboard
         </h1>
-        <p className="text-sm text-zinc-600">Store performance at a glance.</p>
+        <p className="text-muted text-sm">Store performance at a glance.</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Revenue" value={money(stats.revenue)} tone="emerald" />
+        <Stat label="Revenue" value={money(stats.revenue)} tone="success" />
         <Stat label="Orders" value={String(stats.orders)} />
         <Stat label="Customers" value={String(stats.customers)} />
         <Stat label="Products" value={String(stats.products)} />
@@ -50,43 +50,43 @@ export default function AdminDashboardPage() {
         <Stat
           label="Low stock"
           value={String(stats.low_stock)}
-          tone={stats.low_stock > 0 ? "amber" : "zinc"}
+          tone={stats.low_stock > 0 ? "accent" : "success"}
         />
         <Stat
           label="Pending reviews"
           value={String(stats.pending_reviews)}
-          tone={stats.pending_reviews > 0 ? "amber" : "zinc"}
+          tone={stats.pending_reviews > 0 ? "accent" : "success"}
         />
         <Stat
           label="New messages"
           value={String(stats.new_messages)}
-          tone={stats.new_messages > 0 ? "blue" : "zinc"}
+          tone={stats.new_messages > 0 ? "primary" : "success"}
         />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-          <h2 className="text-sm font-bold tracking-wide text-zinc-500 uppercase">
+          <h2 className="text-muted text-sm font-bold tracking-wide uppercase">
             Sales — last 7 days
           </h2>
           {data.sales_by_day.length === 0 ? (
-            <p className="mt-3 text-sm text-zinc-500">No sales yet.</p>
+            <p className="text-muted mt-3 text-sm">No sales yet.</p>
           ) : (
             <ul className="mt-4 space-y-2">
               {data.sales_by_day.map((day) => (
                 <li key={day.day} className="flex items-center gap-3 text-sm">
-                  <span className="w-20 shrink-0 text-xs text-zinc-500">
+                  <span className="text-muted w-20 shrink-0 text-xs">
                     {day.day}
                   </span>
                   <span className="h-3 flex-1 overflow-hidden rounded-full bg-zinc-100">
                     <span
-                      className="block h-full rounded-full bg-emerald-600"
+                      className="block h-full rounded-full bg-accent"
                       style={{
                         width: `${Math.max(4, (day.revenue / maxRevenue) * 100)}%`,
                       }}
                     />
                   </span>
-                  <span className="w-24 shrink-0 text-right font-medium text-zinc-900">
+                  <span className="w-24 shrink-0 text-right font-medium text-primary">
                     {money(day.revenue)}
                   </span>
                 </li>
@@ -96,11 +96,11 @@ export default function AdminDashboardPage() {
         </section>
 
         <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-          <h2 className="text-sm font-bold tracking-wide text-zinc-500 uppercase">
+          <h2 className="text-muted text-sm font-bold tracking-wide uppercase">
             Top products
           </h2>
           {data.top_products.length === 0 ? (
-            <p className="mt-3 text-sm text-zinc-500">No orders yet.</p>
+            <p className="text-muted mt-3 text-sm">No orders yet.</p>
           ) : (
             <ol className="mt-3 divide-y divide-zinc-100">
               {data.top_products.map((product) => (
@@ -108,10 +108,10 @@ export default function AdminDashboardPage() {
                   key={product.sku}
                   className="flex items-center justify-between gap-3 py-2 text-sm"
                 >
-                  <span className="line-clamp-1 text-zinc-700">
+                  <span className="line-clamp-1 text-primary">
                     {product.product_name}
                   </span>
-                  <span className="shrink-0 text-xs text-zinc-500">
+                  <span className="text-muted shrink-0 text-xs">
                     {product.units} sold · {money(product.revenue)}
                   </span>
                 </li>
@@ -124,12 +124,12 @@ export default function AdminDashboardPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold tracking-wide text-zinc-500 uppercase">
+            <h2 className="text-muted text-sm font-bold tracking-wide uppercase">
               Recent orders
             </h2>
             <Link
               href="/admin/orders"
-              className="text-xs font-semibold text-emerald-700 hover:underline"
+              className="text-xs font-semibold text-accent-hover hover:underline"
             >
               View all →
             </Link>
@@ -143,11 +143,11 @@ export default function AdminDashboardPage() {
                 <div>
                   <Link
                     href={`/admin/orders/${order.id}`}
-                    className="font-semibold text-zinc-900 hover:text-emerald-700"
+                    className="font-semibold text-primary hover:text-accent-hover"
                   >
                     {order.number}
                   </Link>
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-muted text-xs">
                     {formatDate(order.created_at, locale)} ·{" "}
                     {order.customer_email ?? "guest"}
                   </p>
@@ -166,11 +166,11 @@ export default function AdminDashboardPage() {
         </section>
 
         <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-          <h2 className="text-sm font-bold tracking-wide text-zinc-500 uppercase">
+          <h2 className="text-muted text-sm font-bold tracking-wide uppercase">
             Low stock
           </h2>
           {data.low_stock_variants.length === 0 ? (
-            <p className="mt-3 text-sm text-zinc-500">
+            <p className="text-muted mt-3 text-sm">
               All variants are above their threshold.
             </p>
           ) : (
@@ -181,10 +181,10 @@ export default function AdminDashboardPage() {
                   className="flex items-center justify-between gap-3 py-2 text-sm"
                 >
                   <div>
-                    <p className="font-medium text-zinc-900">{variant.sku}</p>
-                    <p className="text-xs text-zinc-500">{variant.product}</p>
+                    <p className="font-medium text-primary">{variant.sku}</p>
+                    <p className="text-muted text-xs">{variant.product}</p>
                   </div>
-                  <Badge tone="amber">
+                  <Badge tone="accent">
                     {variant.on_hand ?? 0} / {variant.threshold ?? 5}
                   </Badge>
                 </li>
@@ -200,25 +200,24 @@ export default function AdminDashboardPage() {
 function Stat({
   label,
   value,
-  tone = "zinc",
+  tone = "success",
 }: {
   label: string;
   value: string;
-  tone?: "zinc" | "emerald" | "amber" | "blue";
+  tone?: "success" | "accent" | "primary";
 }) {
   const tones = {
-    zinc: "border-zinc-200 bg-white",
-    emerald: "border-emerald-200 bg-emerald-50",
-    amber: "border-amber-200 bg-amber-50",
-    blue: "border-sky-200 bg-sky-50",
+    success: "border-success/20 bg-success/10",
+    accent: "border-accent/20 bg-accent/10",
+    primary: "border-primary/20 bg-primary/10",
   };
 
   return (
     <div className={`rounded-xl border p-4 shadow-sm ${tones[tone]}`}>
-      <p className="text-xs font-medium tracking-wide text-zinc-500 uppercase">
+      <p className="text-muted text-xs font-medium tracking-wide uppercase">
         {label}
       </p>
-      <p className="mt-1 text-2xl font-black tracking-tight text-zinc-900">
+      <p className="mt-1 text-2xl font-black tracking-tight text-primary">
         {value}
       </p>
     </div>

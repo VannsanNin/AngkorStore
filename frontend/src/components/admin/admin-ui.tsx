@@ -15,11 +15,11 @@ export function AdminPageHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-black tracking-tight text-zinc-900">
+        <h1 className="text-2xl font-black tracking-tight text-primary">
           {title}
         </h1>
         {description ? (
-          <p className="mt-1 text-sm text-zinc-600">{description}</p>
+          <p className="text-muted mt-1 text-sm">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
@@ -40,12 +40,12 @@ export function AdminPanel({
 }) {
   return (
     <section
-      className={`rounded-xl border border-zinc-200 bg-white p-5 shadow-sm ${className}`}
+      className={`rounded-xl border border-border bg-surface p-5 shadow-sm ${className}`}
     >
       {title || actions ? (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           {title ? (
-            <h2 className="text-lg font-bold text-zinc-900">{title}</h2>
+            <h2 className="text-lg font-bold text-primary">{title}</h2>
           ) : (
             <span />
           )}
@@ -77,16 +77,14 @@ export function AdminField({
   return (
     <div>
       <label htmlFor={htmlFor} className={labelClass}>
-        {label} {required ? <span className="text-red-600">*</span> : null}
+        {label} {required ? <span className="text-error">*</span> : null}
         {hint ? (
-          <span className="ml-1 text-xs font-normal text-zinc-400">
-            ({hint})
-          </span>
+          <span className="text-muted ml-1 text-xs font-normal">({hint})</span>
         ) : null}
       </label>
       <div className="mt-1">{children}</div>
       {error ? (
-        <p className="mt-1 text-xs text-red-600" role="alert">
+        <p className="mt-1 text-xs text-error" role="alert">
           {error}
         </p>
       ) : null}

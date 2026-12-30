@@ -9,11 +9,11 @@ export default function AdminNewProductPage() {
       <div>
         <Link
           href="/admin/products"
-          className="text-sm font-medium text-emerald-700 hover:underline"
+          className="text-sm font-medium text-accent-hover hover:underline"
         >
           ← Products
         </Link>
-        <h1 className="mt-1 text-2xl font-black tracking-tight text-zinc-900">
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-primary">
           New product
         </h1>
       </div>

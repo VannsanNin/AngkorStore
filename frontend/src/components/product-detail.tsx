@@ -176,7 +176,7 @@ export function ProductDetail({ slug }: { slug: string }) {
 
       <div className="grid gap-8 lg:grid-cols-2">
         <div>
-          <div className="relative aspect-square overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+          <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-surface">
             {mainImage ? (
               <Image
                 src={imageUrl(mainImage.path) ?? ""}
@@ -187,12 +187,12 @@ export function ProductDetail({ slug }: { slug: string }) {
                 className="object-contain p-4"
               />
             ) : (
-              <span className="flex h-full items-center justify-center text-zinc-400">
+              <span className="text-muted flex h-full items-center justify-center">
                 {name}
               </span>
             )}
             {compareAt && compareAt > price ? (
-              <span className="absolute top-3 left-3 rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white">
+              <span className="absolute top-3 left-3 rounded-full bg-error px-3 py-1 text-xs font-bold text-surface">
                 -{Math.round(((compareAt - price) / compareAt) * 100)}%
               </span>
             ) : null}
@@ -207,10 +207,8 @@ export function ProductDetail({ slug }: { slug: string }) {
                   onClick={() => setActiveImage(index)}
                   aria-label={`View image ${index + 1}`}
                   aria-pressed={index === activeImage}
-                  className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-white ${
-                    index === activeImage
-                      ? "border-emerald-600"
-                      : "border-zinc-200"
+                  className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-surface ${
+                    index === activeImage ? "border-accent" : "border-border"
                   }`}
                 >
                   <Image
@@ -230,13 +228,13 @@ export function ProductDetail({ slug }: { slug: string }) {
           {product.brand ? (
             <Link
               href={`/products?brand=${product.brand.slug}`}
-              className="text-xs font-semibold tracking-wide text-emerald-700 uppercase hover:underline"
+              className="text-xs font-semibold tracking-wide text-accent uppercase hover:underline"
             >
               {product.brand.name}
             </Link>
           ) : null}
 
-          <h1 className="mt-1 text-2xl leading-tight font-black tracking-tight text-zinc-900 sm:text-3xl">
+          <h1 className="mt-1 text-2xl leading-tight font-black tracking-tight text-primary sm:text-3xl">
             {name}
           </h1>
 
@@ -245,18 +243,18 @@ export function ProductDetail({ slug }: { slug: string }) {
               rating={product.rating ?? 0}
               count={product.review_count ?? 0}
             />
-            <span className="text-xs text-zinc-500">
+            <span className="text-muted text-xs">
               {t("product.sku")}: {variant?.sku ?? "—"}
             </span>
           </div>
 
-          <div className="mt-4 rounded-xl bg-white p-4 ring-1 ring-zinc-200">
+          <div className="mt-4 rounded-xl bg-surface p-4 ring-1 ring-border">
             <Price amount={price} compareAt={compareAt} className="text-2xl" />
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="text-muted mt-1 text-xs">
               {money(price)} · {product.currency}
             </p>
             <p
-              className={`mt-3 text-sm font-medium ${available ? (stock <= 5 ? "text-amber-600" : "text-emerald-700") : "text-red-600"}`}
+              className={`mt-3 text-sm font-medium ${available ? (stock <= 5 ? "text-accent" : "text-accent") : "text-error"}`}
             >
               {available
                 ? stock <= 5
@@ -268,7 +266,7 @@ export function ProductDetail({ slug }: { slug: string }) {
 
           {variants.length > 1 ? (
             <fieldset className="mt-5">
-              <legend className="text-sm font-semibold text-zinc-800">
+              <legend className="text-sm font-semibold text-primary">
                 {t("product.variant")}
               </legend>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -291,8 +289,8 @@ export function ProductDetail({ slug }: { slug: string }) {
                       disabled={(item.stock ?? 0) <= 0}
                       className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
                         selected
-                          ? "border-emerald-700 bg-emerald-50 text-emerald-900"
-                          : "border-zinc-300 bg-white text-zinc-700 hover:border-emerald-400"
+                          ? "border-accent bg-accent/10 text-accent"
+                          : "border-border bg-surface text-primary hover:border-accent"
                       } disabled:cursor-not-allowed disabled:opacity-40`}
                     >
                       {label}
@@ -306,14 +304,14 @@ export function ProductDetail({ slug }: { slug: string }) {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <label
               htmlFor="quantity"
-              className="text-sm font-medium text-zinc-700"
+              className="text-sm font-medium text-primary"
             >
               {t("product.quantity")}
             </label>
             <div className="flex items-center rounded-lg border border-zinc-300 bg-white">
               <button
                 type="button"
-                className="px-3 py-2 text-lg text-zinc-600 hover:text-emerald-700"
+                className="text-muted px-3 py-2 text-lg hover:text-accent"
                 onClick={() =>
                   setQuantity((current) => Math.max(1, current - 1))
                 }
@@ -339,7 +337,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               />
               <button
                 type="button"
-                className="px-3 py-2 text-lg text-zinc-600 hover:text-emerald-700"
+                className="text-muted px-3 py-2 text-lg hover:text-accent"
                 onClick={() =>
                   setQuantity((current) => Math.min(stock || 1, current + 1))
                 }
@@ -372,20 +370,20 @@ export function ProductDetail({ slug }: { slug: string }) {
               onClick={handleWishlist}
               aria-pressed={saved}
               aria-label={t("nav.wishlist")}
-              className={`${buttonSecondary} ${saved ? "text-red-600" : ""}`}
+              className={`${buttonSecondary} ${saved ? "text-error" : ""}`}
             >
               {saved ? "♥" : "♡"} {t("nav.wishlist")}
             </button>
           </div>
 
-          <dl className="mt-6 grid gap-2 rounded-xl bg-stone-50 p-4 text-sm ring-1 ring-zinc-200">
+          <dl className="mt-6 grid gap-2 rounded-xl bg-background p-4 text-sm ring-1 ring-border">
             <div className="flex justify-between gap-4">
-              <dt className="text-zinc-500">{t("product.category")}</dt>
-              <dd className="font-medium text-zinc-800">
+              <dt className="text-muted">{t("product.category")}</dt>
+              <dd className="font-medium text-primary">
                 {product.category ? (
                   <Link
                     href={`/products?category=${product.category.slug}`}
-                    className="hover:text-emerald-700"
+                    className="hover:text-accent-hover"
                   >
                     {localizedName(product.category, locale)}
                   </Link>
@@ -395,20 +393,20 @@ export function ProductDetail({ slug }: { slug: string }) {
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-zinc-500">{t("product.brand")}</dt>
-              <dd className="font-medium text-zinc-800">
+              <dt className="text-muted">{t("product.brand")}</dt>
+              <dd className="font-medium text-primary">
                 {product.brand?.name ?? "—"}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-zinc-500">{t("footer.shipping")}</dt>
-              <dd className="font-medium text-zinc-800">
+              <dt className="text-muted">{t("footer.shipping")}</dt>
+              <dd className="font-medium text-primary">
                 {t("home.trust.delivery_text")}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-zinc-500">{t("checkout.payment")}</dt>
-              <dd className="font-medium text-zinc-800">
+              <dt className="text-muted">{t("checkout.payment")}</dt>
+              <dd className="font-medium text-primary">
                 COD · KHQR · ABA · Wing
               </dd>
             </div>
@@ -420,11 +418,11 @@ export function ProductDetail({ slug }: { slug: string }) {
         <section aria-labelledby="product-description">
           <h2
             id="product-description"
-            className="text-lg font-bold text-zinc-900"
+            className="text-lg font-bold text-primary"
           >
             {t("product.description")}
           </h2>
-          <div className="prose prose-sm mt-3 max-w-none whitespace-pre-line text-zinc-700">
+          <div className="prose prose-sm text-muted mt-3 max-w-none whitespace-pre-line">
             {locale === "km" && product.description_km
               ? product.description_km
               : (product.description ??
@@ -435,16 +433,13 @@ export function ProductDetail({ slug }: { slug: string }) {
 
         <section
           aria-labelledby="product-reviews"
-          className="rounded-xl border border-zinc-200 bg-white p-5"
+          className="rounded-xl border border-border bg-surface p-5"
         >
           <div className="flex items-center justify-between">
-            <h2
-              id="product-reviews"
-              className="text-lg font-bold text-zinc-900"
-            >
+            <h2 id="product-reviews" className="text-lg font-bold text-primary">
               {t("product.reviews")}
             </h2>
-            <Badge tone="amber">
+            <Badge tone="accent">
               {product.rating ? product.rating.toFixed(1) : "—"} ★
             </Badge>
           </div>
@@ -454,23 +449,23 @@ export function ProductDetail({ slug }: { slug: string }) {
               {data.reviews.map((review) => (
                 <li
                   key={review.id}
-                  className="border-t border-zinc-100 pt-4 first:border-0 first:pt-0"
+                  className="border-t border-border pt-4 first:border-0 first:pt-0"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Stars rating={review.rating} compact />
-                    <span className="text-xs text-zinc-400">
+                    <span className="text-muted text-xs">
                       {formatDate(review.created_at, locale)}
                     </span>
                   </div>
                   {review.title ? (
-                    <p className="mt-1 text-sm font-semibold text-zinc-900">
+                    <p className="mt-1 text-sm font-semibold text-primary">
                       {review.title}
                     </p>
                   ) : null}
                   {review.body ? (
-                    <p className="mt-1 text-sm text-zinc-600">{review.body}</p>
+                    <p className="text-muted mt-1 text-sm">{review.body}</p>
                   ) : null}
-                  <p className="mt-1 text-xs text-zinc-500">
+                  <p className="text-muted mt-1 text-xs">
                     {review.user?.name ?? "Customer"}
                     {review.is_verified_purchase
                       ? ` · ${t("product.verified")}`
@@ -480,9 +475,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-zinc-500">
-              {t("product.no_reviews")}
-            </p>
+            <p className="text-muted mt-4 text-sm">{t("product.no_reviews")}</p>
           )}
         </section>
       </div>

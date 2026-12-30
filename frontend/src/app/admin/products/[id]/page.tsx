@@ -33,17 +33,17 @@ export default function AdminEditProductPage() {
         <div>
           <Link
             href="/admin/products"
-            className="text-sm font-medium text-emerald-700 hover:underline"
+            className="text-sm font-medium text-accent-hover hover:underline"
           >
             ← Products
           </Link>
-          <h1 className="mt-1 text-2xl font-black tracking-tight text-zinc-900">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-primary">
             {product.name}
           </h1>
         </div>
         <Link
           href={`/products/${product.slug}`}
-          className="text-sm font-semibold text-zinc-600 hover:text-emerald-700"
+          className="text-muted text-sm font-semibold hover:text-accent-hover"
         >
           View in store →
         </Link>

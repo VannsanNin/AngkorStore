@@ -70,7 +70,7 @@ export default function AdminCustomersPage() {
           setPage(1);
           reload();
         }}
-        className="flex flex-wrap gap-2 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm"
+        className="flex flex-wrap gap-2 rounded-xl border border-zinc-200 bg-surface p-3 shadow-sm"
       >
         <input
           value={query}
@@ -107,10 +107,10 @@ export default function AdminCustomersPage() {
       ) : null}
 
       {data && data.length > 0 ? (
-        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-surface shadow-sm">
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
-              <thead className="bg-stone-50 text-xs tracking-wide text-zinc-500 uppercase">
+              <thead className="text-muted bg-background text-xs tracking-wide uppercase">
                 <tr>
                   <th scope="col" className="px-4 py-3">
                     Customer
@@ -134,21 +134,21 @@ export default function AdminCustomersPage() {
               </thead>
               <tbody className="divide-y divide-zinc-100">
                 {data.map((customer) => (
-                  <tr key={customer.id} className="hover:bg-stone-50">
+                  <tr key={customer.id} className="hover:bg-background">
                     <td className="px-4 py-3">
                       <Link
                         href={`/admin/customers/${customer.id}`}
-                        className="font-semibold text-zinc-900 hover:text-emerald-700"
+                        className="font-semibold text-primary hover:text-accent-hover"
                       >
                         {customer.name}
                       </Link>
-                      <p className="text-xs text-zinc-500">{customer.email}</p>
+                      <p className="text-muted text-xs">{customer.email}</p>
                       {customer.roles && customer.roles.length > 0 ? (
                         <p className="mt-0.5 flex flex-wrap gap-1">
                           {customer.roles.map((role) => (
                             <span
                               key={role}
-                              className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 uppercase"
+                              className="text-muted rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium uppercase"
                             >
                               {role}
                             </span>
@@ -156,13 +156,13 @@ export default function AdminCustomersPage() {
                         </p>
                       ) : null}
                     </td>
-                    <td className="px-4 py-3 text-zinc-600">
+                    <td className="text-muted px-4 py-3">
                       {customer.phone ?? "—"}
                     </td>
-                    <td className="px-4 py-3 text-zinc-700">
+                    <td className="px-4 py-3 text-primary">
                       {customer.orders_count ?? 0}
                     </td>
-                    <td className="px-4 py-3 text-zinc-600">
+                    <td className="text-muted px-4 py-3">
                       {formatDate(customer.created_at)}
                     </td>
                     <td className="px-4 py-3">
@@ -184,7 +184,7 @@ export default function AdminCustomersPage() {
                           <button
                             type="button"
                             onClick={() => changeStatus(customer, "active")}
-                            className="text-xs font-semibold text-emerald-700 hover:underline"
+                            className="text-xs font-semibold text-accent-hover hover:underline"
                           >
                             Activate
                           </button>
@@ -199,7 +199,7 @@ export default function AdminCustomersPage() {
                         )}
                         <Link
                           href={`/admin/customers/${customer.id}`}
-                          className="text-xs font-semibold text-zinc-600 hover:underline"
+                          className="text-muted text-xs font-semibold hover:underline"
                         >
                           View
                         </Link>

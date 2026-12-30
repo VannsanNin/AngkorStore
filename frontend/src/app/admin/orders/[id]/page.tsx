@@ -159,7 +159,7 @@ export default function AdminOrderDetailPage() {
       <div>
         <Link
           href="/admin/orders"
-          className="text-sm font-medium text-emerald-700 hover:underline"
+          className="text-sm font-medium text-accent-hover hover:underline"
         >
           ← Orders
         </Link>
@@ -187,15 +187,15 @@ export default function AdminOrderDetailPage() {
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-surface p-4 shadow-sm">
         <Badge tone={statusTone(order.status)}>
           {statusLabel(order.status, "en")}
         </Badge>
-        <span className="text-sm text-zinc-600">
+        <span className="text-muted text-sm">
           {order.customer_email ?? "Guest"}
         </span>
-        <span className="text-sm text-zinc-600">{order.customer_phone}</span>
-        <span className="ml-auto text-lg font-black text-zinc-900">
+        <span className="text-muted text-sm">{order.customer_phone}</span>
+        <span className="ml-auto text-lg font-black text-primary">
           ${order.grand_total.toFixed(2)}
         </span>
       </div>
@@ -205,7 +205,7 @@ export default function AdminOrderDetailPage() {
           <AdminPanel title="Items">
             <div className="overflow-x-auto">
               <table className="min-w-full text-left text-sm">
-                <thead className="text-xs tracking-wide text-zinc-500 uppercase">
+                <thead className="text-muted text-xs tracking-wide uppercase">
                   <tr>
                     <th scope="col" className="py-2">
                       Product
@@ -228,16 +228,16 @@ export default function AdminOrderDetailPage() {
                   {order.items.map((item) => (
                     <tr key={item.id}>
                       <td className="py-2">
-                        <p className="font-medium text-zinc-900">
+                        <p className="font-medium text-primary">
                           {item.product_name}
                         </p>
                         {item.variant_name ? (
-                          <p className="text-xs text-zinc-500">
+                          <p className="text-muted text-xs">
                             {item.variant_name}
                           </p>
                         ) : null}
                       </td>
-                      <td className="py-2 text-xs text-zinc-600">
+                      <td className="text-muted py-2 text-xs">
                         {item.sku ?? "—"}
                       </td>
                       <td className="py-2 text-right">{item.quantity}</td>
@@ -285,7 +285,7 @@ export default function AdminOrderDetailPage() {
             <AdminPanel title="Shipping address">
               {shipping ? (
                 <address className="text-sm text-zinc-700 not-italic">
-                  <p className="font-semibold text-zinc-900">
+                  <p className="font-semibold text-primary">
                     {shipping.recipient_name}
                   </p>
                   <p>{shipping.phone}</p>
@@ -306,14 +306,14 @@ export default function AdminOrderDetailPage() {
                   <p>{shipping.country_code}</p>
                 </address>
               ) : (
-                <p className="text-sm text-zinc-500">—</p>
+                <p className="text-muted text-sm">—</p>
               )}
             </AdminPanel>
 
             <AdminPanel title="Billing address">
               {billing ? (
                 <address className="text-sm text-zinc-700 not-italic">
-                  <p className="font-semibold text-zinc-900">
+                  <p className="font-semibold text-primary">
                     {billing.recipient_name}
                   </p>
                   <p>{billing.phone}</p>
@@ -330,7 +330,7 @@ export default function AdminOrderDetailPage() {
                   </p>
                 </address>
               ) : (
-                <p className="text-sm text-zinc-500">Same as shipping</p>
+                <p className="text-muted text-sm">Same as shipping</p>
               )}
             </AdminPanel>
           </div>
@@ -348,14 +348,14 @@ export default function AdminOrderDetailPage() {
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-sm font-medium text-zinc-900">
+                      <p className="text-sm font-medium text-primary">
                         {statusLabel(history.to_status, "en")}
                       </p>
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-muted text-xs">
                         {formatDateTime(history.created_at)}
                       </p>
                       {history.note ? (
-                        <p className="text-xs text-zinc-600">{history.note}</p>
+                        <p className="text-muted text-xs">{history.note}</p>
                       ) : null}
                     </div>
                   </li>
@@ -369,25 +369,25 @@ export default function AdminOrderDetailPage() {
           <AdminPanel title="Payment">
             {order.payment ? (
               <div className="space-y-1 text-sm text-zinc-700">
-                <p className="font-medium text-zinc-900">
+                <p className="font-medium text-primary">
                   {order.payment.provider.toUpperCase()}
                 </p>
                 <p>Status: {order.payment.status}</p>
                 <p>${order.payment.amount.toFixed(2)}</p>
                 {order.payment.paid_at ? (
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-muted text-xs">
                     Paid {formatDateTime(order.payment.paid_at)}
                   </p>
                 ) : null}
               </div>
             ) : (
-              <p className="text-sm text-zinc-500">No payment recorded.</p>
+              <p className="text-muted text-sm">No payment recorded.</p>
             )}
           </AdminPanel>
 
           <AdminPanel title="Change status">
             {nextStatuses.length === 0 ? (
-              <p className="text-sm text-zinc-500">
+              <p className="text-muted text-sm">
                 This order is in a final state.
               </p>
             ) : (
@@ -431,7 +431,7 @@ export default function AdminOrderDetailPage() {
           <AdminPanel title="Delivery">
             {order.delivery ? (
               <div className="mb-3 rounded-lg bg-stone-50 p-3 text-sm text-zinc-700">
-                <p className="font-medium text-zinc-900">
+                <p className="font-medium text-primary">
                   {order.delivery.carrier ?? "AngkorStore Delivery"}
                 </p>
                 <p className="text-xs">Status: {order.delivery.status}</p>
@@ -508,9 +508,9 @@ function Row({
 }) {
   return (
     <div
-      className={`flex justify-between ${bold ? "text-base font-bold text-zinc-900" : ""}`}
+      className={`flex justify-between ${bold ? "text-base font-bold text-primary" : ""}`}
     >
-      <dt className={bold ? "" : "text-zinc-600"}>{label}</dt>
+      <dt className={bold ? "" : "text-muted"}>{label}</dt>
       <dd>{value}</dd>
     </div>
   );

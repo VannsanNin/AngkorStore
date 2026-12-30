@@ -205,8 +205,8 @@ export default function CheckoutPage() {
   if (!loading && (cart?.items.length ?? 0) === 0) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-black text-zinc-900">{t("cart.empty")}</h1>
-        <p className="mt-2 text-sm text-zinc-600">{t("cart.empty_hint")}</p>
+        <h1 className="text-2xl font-black text-primary">{t("cart.empty")}</h1>
+        <p className="text-muted mt-2 text-sm">{t("cart.empty_hint")}</p>
         <Link href="/products" className={`${buttonPrimary} mt-6`}>
           {t("cart.continue")}
         </Link>
@@ -309,11 +309,11 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
-      <h1 className="text-2xl font-black tracking-tight text-zinc-900 sm:text-3xl">
+      <h1 className="text-2xl font-black tracking-tight text-primary sm:text-3xl">
         {t("checkout.title")}
       </h1>
       {!user ? (
-        <p className="mt-2 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <p className="mt-2 rounded-lg bg-accent/10 px-4 py-3 text-sm text-accent">
           {t("checkout.login_hint")}{" "}
           <Link
             href="/login?next=/checkout"
@@ -331,13 +331,10 @@ export default function CheckoutPage() {
       >
         <div className="space-y-5">
           <section
-            className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm"
+            className="rounded-xl border border-border bg-surface p-5 shadow-sm"
             aria-labelledby="contact-heading"
           >
-            <h2
-              id="contact-heading"
-              className="text-lg font-bold text-zinc-900"
-            >
+            <h2 id="contact-heading" className="text-lg font-bold text-primary">
               {t("checkout.contact")}
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -377,12 +374,12 @@ export default function CheckoutPage() {
           </section>
 
           <section
-            className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm"
+            className="rounded-xl border border-border bg-surface p-5 shadow-sm"
             aria-labelledby="shipping-heading"
           >
             <h2
               id="shipping-heading"
-              className="text-lg font-bold text-zinc-900"
+              className="text-lg font-bold text-primary"
             >
               {t("checkout.shipping_address")}
             </h2>
@@ -567,13 +564,10 @@ export default function CheckoutPage() {
           </section>
 
           <section
-            className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm"
+            className="rounded-xl border border-border bg-surface p-5 shadow-sm"
             aria-labelledby="payment-heading"
           >
-            <h2
-              id="payment-heading"
-              className="text-lg font-bold text-zinc-900"
-            >
+            <h2 id="payment-heading" className="text-lg font-bold text-primary">
               {t("checkout.payment")}
             </h2>
             <div className="mt-3 grid gap-2">
@@ -582,8 +576,8 @@ export default function CheckoutPage() {
                   key={method.provider}
                   className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm transition ${
                     form.payment_provider === method.provider
-                      ? "border-emerald-600 bg-emerald-50"
-                      : "border-zinc-200 hover:border-emerald-300"
+                      ? "border-accent bg-accent/10"
+                      : "border-border hover:border-accent/20"
                   }`}
                 >
                   <input
@@ -594,9 +588,9 @@ export default function CheckoutPage() {
                     onChange={(event) =>
                       update("payment_provider", event.target.value)
                     }
-                    className="h-4 w-4 text-emerald-700"
+                    className="h-4 w-4 text-accent"
                   />
-                  <span className="font-medium text-zinc-800">
+                  <span className="font-medium text-primary">
                     {method.label}
                   </span>
                 </label>
@@ -606,18 +600,18 @@ export default function CheckoutPage() {
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-            <h2 className="text-lg font-bold text-zinc-900">
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+            <h2 className="text-lg font-bold text-primary">
               {t("checkout.summary")}
             </h2>
 
             <ul className="mt-3 space-y-2 text-sm">
               {(cart?.items ?? []).map((item) => (
                 <li key={item.id} className="flex justify-between gap-3">
-                  <span className="line-clamp-2 text-zinc-700">
+                  <span className="text-muted line-clamp-2">
                     {item.product?.name ?? "Product"} × {item.quantity}
                   </span>
-                  <span className="shrink-0 font-medium text-zinc-900">
+                  <span className="shrink-0 font-medium text-primary">
                     {money(item.line_total)}
                   </span>
                 </li>
@@ -636,7 +630,7 @@ export default function CheckoutPage() {
               {submitting ? t("checkout.placing") : t("checkout.place_order")}
             </button>
 
-            <p className="mt-3 text-center text-xs text-zinc-500">
+            <p className="text-muted mt-3 text-center text-xs">
               {t("home.trust.payment_text")}
             </p>
           </div>
@@ -670,14 +664,14 @@ function Field({
       <label htmlFor={htmlFor} className={labelClass}>
         {label}{" "}
         {required ? (
-          <span className="text-red-600">*</span>
+          <span className="text-error">*</span>
         ) : hint ? (
-          <span className="text-xs font-normal text-zinc-400">({hint})</span>
+          <span className="text-muted text-xs font-normal">({hint})</span>
         ) : null}
       </label>
       <div className="mt-1">{children}</div>
       {error ? (
-        <p className="mt-1 text-xs text-red-600" role="alert">
+        <p className="mt-1 text-xs text-error" role="alert">
           {error}
         </p>
       ) : null}
@@ -695,19 +689,19 @@ function SummaryRows({
   labels: (key: string, vars?: Record<string, string | number>) => string;
 }) {
   return (
-    <dl className="mt-4 space-y-2 border-t border-zinc-200 pt-4 text-sm">
+    <dl className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
       <div className="flex justify-between">
-        <dt className="text-zinc-600">{labels("cart.subtotal")}</dt>
+        <dt className="text-muted">{labels("cart.subtotal")}</dt>
         <dd>{money(summary.subtotal)}</dd>
       </div>
       {summary.discount > 0 ? (
-        <div className="flex justify-between text-emerald-700">
+        <div className="flex justify-between text-accent">
           <dt>{labels("cart.discount")}</dt>
           <dd>− {money(summary.discount)}</dd>
         </div>
       ) : null}
       <div className="flex justify-between">
-        <dt className="text-zinc-600">{labels("cart.shipping")}</dt>
+        <dt className="text-muted">{labels("cart.shipping")}</dt>
         <dd>
           {summary.shipping === 0
             ? labels("common.free")
@@ -715,10 +709,10 @@ function SummaryRows({
         </dd>
       </div>
       <div className="flex justify-between">
-        <dt className="text-zinc-600">{labels("cart.tax")}</dt>
+        <dt className="text-muted">{labels("cart.tax")}</dt>
         <dd>{money(summary.tax)}</dd>
       </div>
-      <div className="flex justify-between border-t border-zinc-200 pt-2 text-base font-bold">
+      <div className="flex justify-between border-t border-border pt-2 text-base font-bold">
         <dt>{labels("cart.total")}</dt>
         <dd>{money(summary.total)}</dd>
       </div>
@@ -744,41 +738,41 @@ function PaymentPanel({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
-      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
         <div className="text-center">
           <span
-            className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-100 text-2xl"
+            className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent/10 text-2xl"
             aria-hidden="true"
           >
             ✓
           </span>
-          <h1 className="mt-4 text-2xl font-black tracking-tight text-zinc-900">
+          <h1 className="mt-4 text-2xl font-black tracking-tight text-primary">
             {t("checkout.success")}
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="text-muted mt-1 text-sm">
             {t("checkout.order_number")}:{" "}
-            <strong className="text-zinc-900">{result.order.number}</strong>
+            <strong className="text-primary">{result.order.number}</strong>
           </p>
         </div>
 
-        <div className="mt-6 rounded-xl bg-stone-50 p-4 text-sm text-zinc-700">
-          <p className="font-semibold text-zinc-900">
+        <div className="text-muted mt-6 rounded-xl bg-background p-4 text-sm">
+          <p className="font-semibold text-primary">
             {instructions.provider.toUpperCase()}
           </p>
           <p className="mt-1">{instructions.instructions}</p>
           {instructions.reference ? (
-            <p className="mt-2 font-mono text-xs text-zinc-600">
+            <p className="text-muted mt-2 font-mono text-xs">
               Ref: {instructions.reference}
             </p>
           ) : null}
         </div>
 
         {instructions.qr_string ? (
-          <div className="mt-4 rounded-xl border border-dashed border-zinc-300 p-4 text-center">
-            <p className="text-sm font-semibold text-zinc-900">
+          <div className="mt-4 rounded-xl border border-dashed border-border p-4 text-center">
+            <p className="text-sm font-semibold text-primary">
               {t("checkout.qr_hint")}
             </p>
-            <pre className="mt-3 overflow-x-auto rounded-lg bg-white p-3 text-left font-mono text-[10px] leading-relaxed text-zinc-600 ring-1 ring-zinc-200">
+            <pre className="text-muted mt-3 overflow-x-auto rounded-lg bg-surface p-3 text-left font-mono text-[10px] leading-relaxed ring-1 ring-zinc-200">
               {instructions.qr_string}
             </pre>
             {instructions.deep_link ? (
@@ -794,9 +788,7 @@ function PaymentPanel({
 
         {instructions.redirect_url ? (
           <div className="mt-4 text-center">
-            <p className="text-sm text-zinc-600">
-              {t("checkout.redirect_hint")}
-            </p>
+            <p className="text-muted text-sm">{t("checkout.redirect_hint")}</p>
             <a
               href={instructions.redirect_url}
               target="_blank"
@@ -810,7 +802,7 @@ function PaymentPanel({
 
         {paid ? (
           <p
-            className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-center text-sm font-semibold text-emerald-800"
+            className="mt-4 rounded-lg bg-accent/10 px-4 py-3 text-center text-sm font-semibold text-accent"
             role="status"
           >
             ✓ Payment received
@@ -827,7 +819,7 @@ function PaymentPanel({
         ) : null}
 
         {feedback ? (
-          <p className="mt-3 text-center text-sm text-red-600" role="alert">
+          <p className="mt-3 text-center text-sm text-error" role="alert">
             {feedback}
           </p>
         ) : null}

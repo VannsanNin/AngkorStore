@@ -360,14 +360,14 @@ export default function AdminCouponsPage() {
                 />
               </AdminField>
             </div>
-            <label className="flex items-center gap-2 text-sm text-zinc-700">
+            <label className="flex items-center gap-2 text-sm text-primary">
               <input
                 type="checkbox"
                 checked={draft.is_active}
                 onChange={(event) =>
                   setDraft({ ...draft, is_active: event.target.checked })
                 }
-                className="h-4 w-4 rounded border-zinc-300 text-emerald-700"
+                className="h-4 w-4 rounded border-border text-accent-hover"
               />
               Active
             </label>
@@ -388,10 +388,10 @@ export default function AdminCouponsPage() {
       ) : null}
 
       {data && data.length > 0 ? (
-        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
-              <thead className="bg-stone-50 text-xs tracking-wide text-zinc-500 uppercase">
+              <thead className="text-muted bg-background text-xs tracking-wide uppercase">
                 <tr>
                   <th scope="col" className="px-4 py-3">
                     Code
@@ -418,18 +418,18 @@ export default function AdminCouponsPage() {
               </thead>
               <tbody className="divide-y divide-zinc-100">
                 {data.map((coupon) => (
-                  <tr key={coupon.id} className="hover:bg-stone-50">
+                  <tr key={coupon.id} className="hover:bg-background">
                     <td className="px-4 py-3">
-                      <p className="font-mono font-semibold text-zinc-900">
+                      <p className="font-mono font-semibold text-primary">
                         {coupon.code}
                       </p>
                       {coupon.description ? (
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-muted text-xs">
                           {coupon.description}
                         </p>
                       ) : null}
                     </td>
-                    <td className="px-4 py-3 text-zinc-700">
+                    <td className="px-4 py-3 text-primary">
                       {coupon.type === "percentage"
                         ? `${coupon.value}%`
                         : `$${coupon.value.toFixed(2)}`}
@@ -439,16 +439,16 @@ export default function AdminCouponsPage() {
                         </span>
                       ) : null}
                     </td>
-                    <td className="px-4 py-3 text-zinc-700">
+                    <td className="px-4 py-3 text-primary">
                       {coupon.minimum_order_amount
                         ? `$${coupon.minimum_order_amount.toFixed(2)}`
                         : "—"}
                     </td>
-                    <td className="px-4 py-3 text-zinc-700">
+                    <td className="px-4 py-3 text-primary">
                       {coupon.times_used}
                       {coupon.usage_limit ? ` / ${coupon.usage_limit}` : ""}
                     </td>
-                    <td className="px-4 py-3 text-xs text-zinc-500">
+                    <td className="text-muted px-4 py-3 text-xs">
                       {coupon.starts_at ? formatDate(coupon.starts_at) : "—"} →{" "}
                       {coupon.ends_at ? formatDate(coupon.ends_at) : "∞"}
                     </td>
@@ -462,7 +462,7 @@ export default function AdminCouponsPage() {
                         <button
                           type="button"
                           onClick={() => edit(coupon)}
-                          className="text-xs font-semibold text-emerald-700 hover:underline"
+                          className="text-xs font-semibold text-accent-hover hover:underline"
                         >
                           Edit
                         </button>

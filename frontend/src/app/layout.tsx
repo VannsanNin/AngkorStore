@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-stone-50 text-zinc-900">
+      <body className="flex min-h-full flex-col bg-background text-primary">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

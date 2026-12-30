@@ -70,36 +70,34 @@ export default function HomePage() {
       />
 
       <section
-        className="relative overflow-hidden bg-emerald-900 text-white"
+        className="relative overflow-hidden bg-primary text-surface"
         aria-label="Promotions"
         style={{ position: "relative" }}
       >
         {/* No banner from API - showing gradient background fallback */}
         <div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#0f766e_0%,#064e3b_45%,#022c22_100%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#b5533c_0%,#9a4430_45%,#1a1a1a_100%)]"
           style={{ position: "relative" }}
         />
 
         <div className="relative mx-auto flex min-h-[320px] max-w-7xl flex-col justify-center gap-4 px-4 py-12 sm:min-h-[380px]">
-          <p className="text-sm font-semibold tracking-widest text-emerald-300 uppercase">
+          <p className="text-sm font-semibold tracking-widest text-accent uppercase">
             {t("brand.tagline")}
           </p>
-          <h1 className="max-w-2xl text-3xl leading-tight font-black tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="max-w-2xl text-3xl leading-tight font-black tracking-tight text-surface sm:text-4xl lg:text-5xl">
             {bannerTitle}
           </h1>
-          <p className="max-w-xl text-base text-emerald-50/90">
-            {bannerSubtitle}
-          </p>
+          <p className="max-w-xl text-base text-surface/90">{bannerSubtitle}</p>
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href="/products"
-              className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-emerald-900 shadow-lg transition hover:bg-emerald-50"
+              className="rounded-lg bg-surface px-5 py-3 text-sm font-bold text-accent shadow-lg transition hover:bg-accent/10"
             >
               {t("home.shop_now")}
             </Link>
             <Link
               href="/products?sort=newest"
-              className="rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="rounded-lg border border-surface/40 px-5 py-3 text-sm font-semibold text-surface transition hover:bg-surface/10"
             >
               {t("home.new_arrivals")}
             </Link>
@@ -108,16 +106,16 @@ export default function HomePage() {
       </section>
 
       <section
-        className="border-b border-zinc-200 bg-white"
+        className="border-b border-border bg-surface"
         aria-label="Product categories"
       >
         <div className="mx-auto grid max-w-7xl gap-4 px-4 py-6 sm:grid-cols-3">
-          <div className="flex flex-col items-center gap-2 rounded-xl border border-zinc-200 bg-white p-3 text-center shadow-sm hover:border-emerald-300 hover:shadow-md">
+          <div className="flex flex-col items-center gap-2 rounded-xl border border-border bg-surface p-3 text-center shadow-sm hover:border-accent hover:shadow-md">
             <span className="text-3xl">🛍️</span>
-            <p className="text-sm font-semibold text-zinc-900">All Products</p>
+            <p className="text-sm font-semibold text-primary">All Products</p>
             <Link
               href="/products"
-              className="mt-2 text-sm font-medium text-emerald-600 hover:text-emerald-800"
+              className="mt-2 text-sm font-medium text-accent hover:text-accent-hover"
             >
               View all
             </Link>

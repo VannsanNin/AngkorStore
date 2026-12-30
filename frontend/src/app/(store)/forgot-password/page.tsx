@@ -72,8 +72,8 @@ function ForgotPasswordForm() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
-        <h1 className="text-2xl font-black tracking-tight text-zinc-900">
+      <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+        <h1 className="text-2xl font-black tracking-tight text-primary">
           {t("auth.reset.title")}
         </h1>
 

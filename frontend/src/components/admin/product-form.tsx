@@ -265,8 +265,8 @@ export function ProductForm({
   return (
     <div className="space-y-5">
       <form onSubmit={save} className="space-y-5">
-        <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-bold text-zinc-900">Product details</h2>
+        <section className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+          <h2 className="text-lg font-bold text-primary">Product details</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="name" className={labelClass}>
@@ -280,7 +280,7 @@ export function ProductForm({
                 required
               />
               {errors.name ? (
-                <p className="mt-1 text-xs text-red-600">{errors.name}</p>
+                <p className="mt-1 text-xs text-error">{errors.name}</p>
               ) : null}
             </div>
             <div>
@@ -306,7 +306,7 @@ export function ProductForm({
                 placeholder="auto-generated"
               />
               {errors.slug ? (
-                <p className="mt-1 text-xs text-red-600">{errors.slug}</p>
+                <p className="mt-1 text-xs text-error">{errors.slug}</p>
               ) : null}
             </div>
             <div>
@@ -413,23 +413,23 @@ export function ProductForm({
                 maxLength={300}
               />
             </div>
-            <label className="flex items-center gap-2 text-sm text-zinc-700">
+            <label className="flex items-center gap-2 text-sm text-primary">
               <input
                 type="checkbox"
                 checked={draft.is_featured}
                 onChange={(event) =>
                   update("is_featured", event.target.checked)
                 }
-                className="h-4 w-4 rounded border-zinc-300 text-emerald-700"
+                className="h-4 w-4 rounded border-border text-accent"
               />
               Featured product
             </label>
           </div>
         </section>
 
-        <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-border bg-surface p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-zinc-900">Variants</h2>
+            <h2 className="text-lg font-bold text-primary">Variants</h2>
             <button
               type="button"
               onClick={() =>
@@ -446,10 +446,7 @@ export function ProductForm({
 
           <div className="mt-4 space-y-4">
             {draft.variants.map((variant, index) => (
-              <div
-                key={index}
-                className="rounded-lg border border-zinc-200 p-3"
-              >
+              <div key={index} className="rounded-lg border border-border p-3">
                 <div className="grid gap-3 sm:grid-cols-6">
                   <div className="sm:col-span-2">
                     <label htmlFor={`sku-${index}`} className={labelClass}>
@@ -465,7 +462,7 @@ export function ProductForm({
                       required
                     />
                     {errors[`variants.${index}.sku`] ? (
-                      <p className="mt-1 text-xs text-red-600">
+                      <p className="mt-1 text-xs text-error">
                         {errors[`variants.${index}.sku`]}
                       </p>
                     ) : null}
@@ -540,14 +537,14 @@ export function ProductForm({
                   </div>
                 </div>
                 <div className="mt-2 flex items-center justify-between">
-                  <label className="flex items-center gap-2 text-xs text-zinc-600">
+                  <label className="text-muted flex items-center gap-2 text-xs">
                     <input
                       type="checkbox"
                       checked={variant.is_active}
                       onChange={(event) =>
                         updateVariant(index, "is_active", event.target.checked)
                       }
-                      className="h-4 w-4 rounded border-zinc-300 text-emerald-700"
+                      className="h-4 w-4 rounded border-border text-accent"
                     />
                     Active
                   </label>
@@ -562,7 +559,7 @@ export function ProductForm({
                           ),
                         )
                       }
-                      className="text-xs font-semibold text-red-600 hover:underline"
+                      className="text-xs font-semibold text-error hover:underline"
                     >
                       Remove
                     </button>
@@ -592,13 +589,13 @@ export function ProductForm({
       </form>
 
       {productId !== null ? (
-        <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-bold text-zinc-900">Images</h2>
+        <section className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+          <h2 className="text-lg font-bold text-primary">Images</h2>
           <div className="mt-3 flex flex-wrap gap-3">
             {gallery.map((image) => (
               <div
                 key={image.id}
-                className="relative h-24 w-24 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50"
+                className="relative h-24 w-24 overflow-hidden rounded-lg border border-border bg-background"
               >
                 <Image
                   src={imageUrl(image.path) ?? ""}
@@ -610,7 +607,7 @@ export function ProductForm({
                 <button
                   type="button"
                   onClick={() => deleteImage(image.id)}
-                  className="absolute top-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-red-600 text-xs text-white"
+                  className="absolute top-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-error text-xs text-surface"
                   aria-label="Delete image"
                 >
                   ✕
@@ -618,7 +615,7 @@ export function ProductForm({
               </div>
             ))}
             {gallery.length === 0 ? (
-              <p className="text-sm text-zinc-500">No images yet.</p>
+              <p className="text-muted text-sm">No images yet.</p>
             ) : null}
           </div>
 

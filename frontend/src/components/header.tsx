@@ -80,8 +80,8 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
-      <div className="bg-emerald-800 text-emerald-50">
+    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
+      <div className="bg-primary text-surface">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-xs">
           <p className="truncate">
             🚚 {t("home.trust.delivery")} ·{" "}
@@ -91,7 +91,7 @@ export function Header() {
             <div
               role="group"
               aria-label={t("language.label")}
-              className="flex overflow-hidden rounded border border-emerald-600"
+              className="flex overflow-hidden rounded border border-border"
             >
               {(["en", "km"] as const).map((code) => (
                 <button
@@ -101,8 +101,8 @@ export function Header() {
                   aria-pressed={locale === code}
                   className={`px-2 py-0.5 text-[11px] font-semibold transition ${
                     locale === code
-                      ? "bg-emerald-50 text-emerald-900"
-                      : "hover:bg-emerald-700"
+                      ? "bg-accent text-surface"
+                      : "hover:bg-accent-hover"
                   }`}
                 >
                   {code === "en" ? "EN" : "ខ្មែរ"}
@@ -112,7 +112,7 @@ export function Header() {
             <div
               role="group"
               aria-label={t("currency.label")}
-              className="flex overflow-hidden rounded border border-emerald-600"
+              className="flex overflow-hidden rounded border border-border"
             >
               {(["USD", "KHR"] as const).map((code) => (
                 <button
@@ -122,8 +122,8 @@ export function Header() {
                   aria-pressed={currency === code}
                   className={`px-2 py-0.5 text-[11px] font-semibold transition ${
                     currency === code
-                      ? "bg-emerald-50 text-emerald-900"
-                      : "hover:bg-emerald-700"
+                      ? "bg-accent text-surface"
+                      : "hover:bg-accent-hover"
                   }`}
                 >
                   {code}
@@ -138,7 +138,7 @@ export function Header() {
         <div className="flex items-center gap-3 py-3">
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-lg border border-zinc-200 text-zinc-700 lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-border text-primary lg:hidden"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
@@ -154,11 +154,11 @@ export function Header() {
             className="flex shrink-0 items-center gap-2"
             aria-label="AngkorStore home"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-700 text-lg font-black text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent text-lg font-black text-surface">
               A
             </span>
-            <span className="hidden text-lg font-black tracking-tight text-zinc-900 sm:block">
-              Angkor<span className="text-emerald-700">Store</span>
+            <span className="hidden text-lg font-black tracking-tight text-primary sm:block">
+              Angkor<span className="text-accent">Store</span>
             </span>
           </Link>
 
@@ -178,20 +178,20 @@ export function Header() {
                 onFocus={() => setShowSuggestions(true)}
                 placeholder={t("search.placeholder")}
                 autoComplete="off"
-                className="min-w-0 flex-1 rounded-l-lg border border-r-0 border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-600"
+                className="min-w-0 flex-1 rounded-l-lg border border-r-0 border-border bg-surface px-3 py-2 text-sm text-primary outline-none focus:border-accent"
               />
               <button
                 type="submit"
-                className="rounded-r-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800"
+                className="rounded-r-lg bg-accent px-4 text-sm font-semibold text-surface hover:bg-accent-hover"
               >
                 {t("search.button")}
               </button>
             </form>
 
             {showSuggestions && debouncedTerm.length >= 2 ? (
-              <div className="absolute inset-x-0 top-full z-50 mt-1 overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-xl">
+              <div className="absolute inset-x-0 top-full z-50 mt-1 overflow-hidden rounded-lg border border-border bg-surface shadow-xl">
                 {suggesting ? (
-                  <p className="px-4 py-3 text-sm text-zinc-500">
+                  <p className="text-muted px-4 py-3 text-sm">
                     {t("common.searching")}
                   </p>
                 ) : suggestions && suggestions.length > 0 ? (
@@ -201,9 +201,9 @@ export function Header() {
                         <Link
                           href={`/products/${suggestion.slug}`}
                           onClick={() => setShowSuggestions(false)}
-                          className="flex items-center gap-3 px-4 py-2 text-sm hover:bg-emerald-50"
+                          className="flex items-center gap-3 px-4 py-2 text-sm hover:bg-accent/10"
                         >
-                          <span className="line-clamp-1 font-medium text-zinc-800">
+                          <span className="line-clamp-1 font-medium text-primary">
                             {localizedName(suggestion, locale)}
                           </span>
                         </Link>
@@ -211,7 +211,7 @@ export function Header() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="px-4 py-3 text-sm text-zinc-500">
+                  <p className="text-muted px-4 py-3 text-sm">
                     {t("search.no_results")}
                   </p>
                 )}
@@ -225,7 +225,7 @@ export function Header() {
                 type="button"
                 onClick={() => setAccountOpen((open) => !open)}
                 aria-expanded={accountOpen}
-                className="hidden items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 sm:flex"
+                className="hidden items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium text-primary hover:bg-background sm:flex"
               >
                 <span aria-hidden="true" className="text-lg">
                   👤
@@ -235,10 +235,10 @@ export function Header() {
                 </span>
               </button>
               {accountOpen ? (
-                <div className="absolute top-full right-0 z-50 mt-1 w-56 rounded-lg border border-zinc-200 bg-white p-2 shadow-xl">
+                <div className="absolute top-full right-0 z-50 mt-1 w-56 rounded-lg border border-border bg-surface p-2 shadow-xl">
                   {user ? (
                     <>
-                      <p className="px-3 pt-1 pb-2 text-xs text-zinc-500">
+                      <p className="text-muted px-3 pt-1 pb-2 text-xs">
                         {user.email}
                       </p>
                       <MenuLink href="/account" label={t("account.title")} />
@@ -260,7 +260,7 @@ export function Header() {
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="mt-1 w-full rounded-md px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
+                        className="mt-1 w-full rounded-md px-3 py-2 text-left text-sm text-error hover:bg-error/10"
                       >
                         {t("nav.logout")}
                       </button>
@@ -278,7 +278,7 @@ export function Header() {
 
             <Link
               href="/wishlist"
-              className="relative grid h-10 w-10 place-items-center rounded-lg text-zinc-700 hover:bg-zinc-100"
+              className="relative grid h-10 w-10 place-items-center rounded-lg text-primary hover:bg-background"
               aria-label={`${t("nav.wishlist")} (${entries.length})`}
             >
               <span aria-hidden="true" className="text-lg">
@@ -291,7 +291,7 @@ export function Header() {
 
             <Link
               href="/cart"
-              className="relative grid h-10 w-10 place-items-center rounded-lg text-zinc-700 hover:bg-zinc-100"
+              className="relative grid h-10 w-10 place-items-center rounded-lg text-primary hover:bg-background"
               aria-label={`${t("nav.cart")} (${itemCount})`}
             >
               <span aria-hidden="true" className="text-lg">
@@ -315,21 +315,21 @@ export function Header() {
           <div className="group relative">
             <button
               type="button"
-              className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
+              className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-primary hover:bg-background"
               aria-haspopup="true"
             >
               {t("nav.categories")} <span aria-hidden="true">▾</span>
             </button>
-            <div className="invisible absolute top-full left-0 z-50 w-64 rounded-lg border border-zinc-200 bg-white p-2 opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+            <div className="invisible absolute top-full left-0 z-50 w-64 rounded-lg border border-border bg-surface p-2 opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
               {(categories ?? []).map((category) => (
                 <Link
                   key={category.id}
                   href={`/products?category=${category.slug}`}
-                  className="flex items-center justify-between rounded-md px-3 py-2 text-sm text-zinc-700 hover:bg-emerald-50"
+                  className="flex items-center justify-between rounded-md px-3 py-2 text-sm text-primary hover:bg-accent/10"
                 >
                   <span>{localizedName(category, locale)}</span>
                   {typeof category.products_count === "number" ? (
-                    <span className="text-xs text-zinc-400">
+                    <span className="text-muted text-xs">
                       {category.products_count}
                     </span>
                   ) : null}
@@ -363,7 +363,7 @@ export function Header() {
           <nav
             id="mobile-nav"
             aria-label="Mobile"
-            className="border-t border-zinc-200 py-2 lg:hidden"
+            className="border-t border-border py-2 lg:hidden"
           >
             <div className="grid gap-1">
               <MobileLink href="/" label={t("nav.home")} />
@@ -393,7 +393,7 @@ function MenuLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="block rounded-md px-3 py-2 text-sm text-zinc-700 hover:bg-emerald-50"
+      className="block rounded-md px-3 py-2 text-sm text-primary hover:bg-accent/10"
     >
       {label}
     </Link>
@@ -414,9 +414,7 @@ function NavLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={`rounded-md px-3 py-2 text-sm font-medium transition ${
-        active
-          ? "bg-emerald-50 text-emerald-800"
-          : "text-zinc-700 hover:bg-zinc-100"
+        active ? "bg-accent/10 text-accent" : "text-primary hover:bg-background"
       }`}
     >
       {label}
@@ -428,7 +426,7 @@ function MobileLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="rounded-md px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100"
+      className="rounded-md px-3 py-2 text-sm text-primary hover:bg-background"
     >
       {label}
     </Link>
@@ -437,7 +435,7 @@ function MobileLink({ href, label }: { href: string; label: string }) {
 
 function BadgeCount({ value }: { value: number }) {
   return (
-    <span className="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-emerald-700 px-1 text-[10px] font-bold text-white">
+    <span className="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-surface">
       {value > 99 ? "99+" : value}
     </span>
   );

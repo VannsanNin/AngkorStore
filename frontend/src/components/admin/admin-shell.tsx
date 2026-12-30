@@ -44,19 +44,19 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-stone-100">
+    <div className="flex min-h-screen bg-background">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-60 overflow-y-auto bg-zinc-950 text-zinc-300 transition-transform lg:static lg:translate-x-0 ${
+        className={`text-muted fixed inset-y-0 left-0 z-40 w-60 overflow-y-auto bg-primary transition-transform lg:static lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex items-center gap-2 px-4 py-4">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-600 text-lg font-black text-white">
+          <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent text-lg font-black text-surface">
             A
           </span>
           <div>
-            <p className="text-sm font-bold text-white">AngkorStore</p>
-            <p className="text-[11px] tracking-wide text-zinc-500 uppercase">
+            <p className="text-sm font-bold text-surface">AngkorStore</p>
+            <p className="text-muted text-[11px] tracking-wide uppercase">
               Administration
             </p>
           </div>
@@ -76,8 +76,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 aria-current={active ? "page" : undefined}
                 className={`mt-0.5 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   active
-                    ? "bg-emerald-600 text-white"
-                    : "hover:bg-zinc-900 hover:text-white"
+                    ? "bg-accent text-surface"
+                    : "hover:bg-primary/50 hover:text-surface"
                 }`}
               >
                 <span aria-hidden="true">{item.icon}</span>
@@ -87,12 +87,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
           })}
         </nav>
 
-        <div className="border-t border-zinc-800 px-4 py-3 text-xs">
-          <p className="truncate font-medium text-white">{user.name}</p>
-          <p className="truncate text-zinc-500">{user.email}</p>
+        <div className="border-t border-primary/20 px-4 py-3 text-xs">
+          <p className="truncate font-medium text-surface">{user.name}</p>
+          <p className="text-muted truncate">{user.email}</p>
           <Link
             href="/"
-            className="mt-2 block rounded bg-zinc-900 px-2 py-1.5 text-center font-medium hover:bg-zinc-800"
+            className="mt-2 block rounded bg-primary/50 px-2 py-1.5 text-center font-medium text-surface hover:bg-primary/70"
           >
             ← Storefront
           </Link>
@@ -102,7 +102,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               await logout();
               router.push("/");
             }}
-            className="mt-2 w-full rounded bg-zinc-900 px-2 py-1.5 font-medium hover:bg-zinc-800"
+            className="mt-2 w-full rounded bg-primary/50 px-2 py-1.5 font-medium text-surface hover:bg-primary/70"
           >
             Sign out
           </button>
@@ -110,22 +110,22 @@ export function AdminShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-zinc-200 bg-white px-4 py-3">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setOpen((current) => !current)}
-              className="rounded-lg border border-zinc-200 px-3 py-1.5 text-sm lg:hidden"
+              className="rounded-lg border border-border px-3 py-1.5 text-sm lg:hidden"
               aria-label="Toggle admin navigation"
               aria-expanded={open}
             >
               ☰
             </button>
-            <p className="text-sm font-semibold text-zinc-900">Admin console</p>
+            <p className="text-sm font-semibold text-primary">Admin console</p>
           </div>
-          <div className="flex items-center gap-2 text-xs text-zinc-500">
+          <div className="text-muted flex items-center gap-2 text-xs">
             <span className="hidden sm:inline">{user.roles?.join(", ")}</span>
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-emerald-100 font-bold text-emerald-800">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-accent/10 font-bold text-accent">
               {user.name.slice(0, 1).toUpperCase()}
             </span>
           </div>

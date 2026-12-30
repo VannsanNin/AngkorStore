@@ -100,10 +100,10 @@ export default function AdminProductsPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-zinc-900">
+          <h1 className="text-2xl font-black tracking-tight text-primary">
             Products
           </h1>
-          <p className="text-sm text-zinc-600">
+          <p className="text-muted text-sm">
             {pagination?.total ?? data?.length ?? 0} products
           </p>
         </div>
@@ -146,7 +146,7 @@ export default function AdminProductsPage() {
           setPage(1);
           reload();
         }}
-        className="flex flex-wrap gap-2 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm"
+        className="flex flex-wrap gap-2 rounded-xl border border-border bg-white p-3 shadow-sm"
       >
         <input
           value={query}
@@ -181,10 +181,10 @@ export default function AdminProductsPage() {
       ) : null}
 
       {data && data.length > 0 ? (
-        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
-              <thead className="bg-stone-50 text-xs tracking-wide text-zinc-500 uppercase">
+              <thead className="text-muted bg-background text-xs tracking-wide uppercase">
                 <tr>
                   <th scope="col" className="px-4 py-3">
                     Product
@@ -208,10 +208,10 @@ export default function AdminProductsPage() {
               </thead>
               <tbody className="divide-y divide-zinc-100">
                 {data.map((product) => (
-                  <tr key={product.id} className="hover:bg-stone-50">
+                  <tr key={product.id} className="hover:bg-background">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded bg-zinc-100">
+                        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded bg-background">
                           {product.image ? (
                             <Image
                               src={imageUrl(product.image) ?? ""}
@@ -225,17 +225,17 @@ export default function AdminProductsPage() {
                         <div className="min-w-0">
                           <Link
                             href={`/admin/products/${product.id}`}
-                            className="line-clamp-1 font-semibold text-zinc-900 hover:text-emerald-700"
+                            className="line-clamp-1 font-semibold text-primary hover:text-accent-hover"
                           >
                             {product.name}
                           </Link>
-                          <p className="text-xs text-zinc-500">
+                          <p className="text-muted text-xs">
                             {product.category?.name ?? "—"}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-xs text-zinc-600">
+                    <td className="text-muted px-4 py-3 text-xs">
                       {product.variants?.[0]?.sku ?? "—"}
                     </td>
                     <td className="px-4 py-3">${product.price.toFixed(2)}</td>
@@ -259,13 +259,13 @@ export default function AdminProductsPage() {
                       <div className="flex justify-end gap-3">
                         <Link
                           href={`/admin/products/${product.id}`}
-                          className="text-xs font-semibold text-emerald-700 hover:underline"
+                          className="text-xs font-semibold text-accent-hover hover:underline"
                         >
                           Edit
                         </Link>
                         <Link
                           href={`/products/${product.slug}`}
-                          className="text-xs font-semibold text-zinc-500 hover:underline"
+                          className="text-muted text-xs font-semibold hover:underline"
                         >
                           View
                         </Link>

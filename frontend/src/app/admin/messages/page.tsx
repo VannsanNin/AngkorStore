@@ -70,7 +70,7 @@ export default function AdminMessagesPage() {
         description={`${pagination?.total ?? data?.length ?? 0} contact messages`}
       />
 
-      <div className="flex flex-wrap gap-2 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm">
+      <div className="flex flex-wrap gap-2 rounded-xl border border-zinc-200 bg-surface p-3 shadow-sm">
         <select
           value={status}
           onChange={(event) => {
@@ -100,14 +100,14 @@ export default function AdminMessagesPage() {
           {data.map((message) => (
             <li
               key={message.id}
-              className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm"
+              className="rounded-xl border border-zinc-200 bg-surface p-4 shadow-sm"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-semibold text-zinc-900">
+                  <p className="text-sm font-semibold text-primary">
                     {message.subject}
                   </p>
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-muted text-xs">
                     {message.name} · {message.email}
                     {message.phone ? ` · ${message.phone}` : ""}
                   </p>
@@ -122,7 +122,7 @@ export default function AdminMessagesPage() {
                 </div>
               </div>
 
-              <p className="mt-2 text-sm whitespace-pre-line text-zinc-700">
+              <p className="mt-2 text-sm whitespace-pre-line text-primary">
                 {message.message}
               </p>
 
@@ -140,7 +140,7 @@ export default function AdminMessagesPage() {
                       type="button"
                       onClick={() => setMessageStatus(message, value)}
                       disabled={busyId === message.id}
-                      className="rounded-lg border border-zinc-200 px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                      className="rounded-lg border border-zinc-200 px-3 py-2 text-sm font-medium text-primary hover:bg-zinc-50"
                     >
                       Mark {value}
                     </button>

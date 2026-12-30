@@ -206,17 +206,17 @@ export default function AdminBrandsPage() {
                 onChange={(event) =>
                   setDraft({ ...draft, logo: event.target.files?.[0] ?? null })
                 }
-                className="block w-full text-sm text-zinc-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
+                className="text-muted block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-accent file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
               />
             </AdminField>
-            <label className="flex items-center gap-2 text-sm text-zinc-700">
+            <label className="flex items-center gap-2 text-sm text-primary">
               <input
                 type="checkbox"
                 checked={draft.is_active}
                 onChange={(event) =>
                   setDraft({ ...draft, is_active: event.target.checked })
                 }
-                className="h-4 w-4 rounded border-zinc-300 text-emerald-700"
+                className="h-4 w-4 rounded border-border text-accent-hover"
               />
               Active
             </label>
@@ -241,7 +241,7 @@ export default function AdminBrandsPage() {
           {data.map((brand) => (
             <article
               key={brand.id}
-              className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm"
+              className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-surface p-4 shadow-sm"
             >
               <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-zinc-100">
                 {brand.logo_path ? (
@@ -259,10 +259,10 @@ export default function AdminBrandsPage() {
                 )}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold text-zinc-900">
+                <p className="truncate font-semibold text-primary">
                   {brand.name}
                 </p>
-                <p className="text-xs text-zinc-500">
+                <p className="text-muted text-xs">
                   {brand.products_count ?? 0} products
                 </p>
               </div>
@@ -274,7 +274,7 @@ export default function AdminBrandsPage() {
                   <button
                     type="button"
                     onClick={() => edit(brand)}
-                    className="text-xs font-semibold text-emerald-700 hover:underline"
+                    className="text-xs font-semibold text-accent-hover hover:underline"
                   >
                     Edit
                   </button>

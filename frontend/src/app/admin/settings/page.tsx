@@ -304,14 +304,14 @@ export default function AdminSettingsPage() {
               />
             </AdminField>
             <div className="flex items-end gap-2">
-              <label className="flex items-center gap-2 text-sm text-zinc-700">
+              <label className="flex items-center gap-2 text-sm text-primary">
                 <input
                   type="checkbox"
                   checked={zone.is_active}
                   onChange={(event) =>
                     setZone({ ...zone, is_active: event.target.checked })
                   }
-                  className="h-4 w-4 rounded border-zinc-300 text-emerald-700"
+                  className="h-4 w-4 rounded border-border text-accent-hover"
                 />
                 Active
               </label>
@@ -337,7 +337,7 @@ export default function AdminSettingsPage() {
 
         <div className="overflow-x-auto">
           <table className="min-w-full text-left text-sm">
-            <thead className="bg-stone-50 text-xs tracking-wide text-zinc-500 uppercase">
+            <thead className="text-muted bg-background text-xs tracking-wide uppercase">
               <tr>
                 <th scope="col" className="px-3 py-2">
                   Name
@@ -362,10 +362,10 @@ export default function AdminSettingsPage() {
             <tbody className="divide-y divide-zinc-100">
               {data.delivery_zones.map((item) => (
                 <tr key={item.id}>
-                  <td className="px-3 py-2 font-medium text-zinc-900">
+                  <td className="px-3 py-2 font-medium text-primary">
                     {item.name}
                   </td>
-                  <td className="px-3 py-2 text-zinc-600">
+                  <td className="text-muted px-3 py-2">
                     {item.province ?? "—"}
                   </td>
                   <td className="px-3 py-2 text-right">
@@ -393,7 +393,7 @@ export default function AdminSettingsPage() {
                             is_active: item.is_active,
                           })
                         }
-                        className="text-xs font-semibold text-emerald-700 hover:underline"
+                        className="text-xs font-semibold text-accent-hover hover:underline"
                       >
                         Edit
                       </button>

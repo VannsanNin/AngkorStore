@@ -130,7 +130,7 @@ export default function AdminOrdersPage() {
         <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
-              <thead className="bg-stone-50 text-xs tracking-wide text-zinc-500 uppercase">
+              <thead className="text-muted bg-background text-xs tracking-wide uppercase">
                 <tr>
                   <th scope="col" className="px-4 py-3">
                     Order
@@ -154,32 +154,32 @@ export default function AdminOrdersPage() {
               </thead>
               <tbody className="divide-y divide-zinc-100">
                 {data.map((order) => (
-                  <tr key={order.id} className="hover:bg-stone-50">
+                  <tr key={order.id} className="hover:bg-background">
                     <td className="px-4 py-3">
                       <Link
                         href={`/admin/orders/${order.id}`}
-                        className="font-semibold text-zinc-900 hover:text-emerald-700"
+                        className="font-semibold text-primary hover:text-accent-hover"
                       >
                         {order.number}
                       </Link>
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-muted text-xs">
                         {order.items.length} item(s)
                       </p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-zinc-800">
+                      <p className="text-error">
                         {order.customer_email ?? "Guest"}
                       </p>
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-muted text-xs">
                         {order.customer_phone}
                       </p>
                     </td>
-                    <td className="px-4 py-3 text-zinc-600">
+                    <td className="text-muted px-4 py-3">
                       {formatDateTime(order.placed_at ?? order.created_at)}
                     </td>
                     <td className="px-4 py-3">
                       {order.payment ? (
-                        <span className="text-xs font-medium text-zinc-700">
+                        <span className="text-xs font-medium text-primary">
                           {order.payment.provider.toUpperCase()} ·{" "}
                           {order.payment.status}
                         </span>
@@ -192,7 +192,7 @@ export default function AdminOrdersPage() {
                         {statusLabel(order.status, "en")}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3 text-right font-semibold text-zinc-900">
+                    <td className="px-4 py-3 text-right font-semibold text-primary">
                       ${order.grand_total.toFixed(2)}
                     </td>
                   </tr>

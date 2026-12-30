@@ -97,11 +97,11 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto grid max-w-5xl gap-8 px-4 py-12 lg:grid-cols-2 lg:items-center">
-      <div className="hidden rounded-2xl bg-emerald-900 p-8 text-emerald-50 lg:block">
-        <p className="text-xs font-semibold tracking-widest text-emerald-300 uppercase">
+      <div className="hidden rounded-2xl bg-primary p-8 text-surface lg:block">
+        <p className="text-xs font-semibold tracking-widest text-accent uppercase">
           {t("brand.tagline")}
         </p>
-        <h2 className="mt-3 text-3xl leading-tight font-black">
+        <h2 className="mt-3 text-3xl leading-tight font-black text-surface">
           {t("auth.register.subtitle")}
         </h2>
         <ul className="mt-6 space-y-3 text-sm">
@@ -111,13 +111,11 @@ export default function RegisterPage() {
         </ul>
       </div>
 
-      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
-        <h1 className="text-2xl font-black tracking-tight text-zinc-900">
+      <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+        <h1 className="text-2xl font-black tracking-tight text-primary">
           {t("auth.register.title")}
         </h1>
-        <p className="mt-1 text-sm text-zinc-600">
-          {t("auth.register.subtitle")}
-        </p>
+        <p className="text-muted mt-1 text-sm">{t("auth.register.subtitle")}</p>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
           <div>
@@ -221,7 +219,7 @@ export default function RegisterPage() {
           {t("auth.have_account")}{" "}
           <Link
             href="/login"
-            className="font-semibold text-emerald-700 hover:underline"
+            className="font-semibold text-accent hover:underline"
           >
             {t("nav.login")}
           </Link>

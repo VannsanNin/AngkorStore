@@ -14,18 +14,18 @@ import { imageUrl } from "@/lib/images";
 import type { Product } from "@/types/store";
 
 export const inputClass =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-zinc-100";
+  "w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-primary shadow-sm outline-none transition focus:border-accent focus:ring-1 focus:ring-accent/30 disabled:cursor-not-allowed disabled:bg-background disabled:text-muted disabled:border-border";
 
-export const labelClass = "block text-sm font-medium text-zinc-700";
+export const labelClass = "block text-sm font-medium text-primary";
 
 export const buttonPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-surface shadow-sm transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-accent";
 
 export const buttonSecondary =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-surface";
 
 export const buttonGhost =
-  "inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100";
+  "inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-primary transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-60";
 
 export function Spinner({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -55,11 +55,11 @@ export function Spinner({ className = "h-5 w-5" }: { className?: string }) {
 export function PageLoading({ label }: { label?: string }) {
   return (
     <div
-      className="flex flex-col items-center justify-center gap-3 py-24 text-zinc-500"
+      className="text-muted flex flex-col items-center justify-center gap-3 py-24"
       role="status"
       aria-live="polite"
     >
-      <Spinner className="h-8 w-8 text-emerald-700" />
+      <Spinner className="h-8 w-8 text-accent" />
       <p className="text-sm">{label ?? "Loading…"}</p>
     </div>
   );
@@ -77,9 +77,9 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="mx-auto max-w-lg rounded-xl border border-red-200 bg-red-50 p-6 text-center"
+      className="mx-auto max-w-lg rounded-xl border border-error/20 bg-error/10 p-6 text-center"
     >
-      <p className="text-sm font-medium text-red-800">{message}</p>
+      <p className="text-sm font-medium text-error">{message}</p>
       {onRetry ? (
         <button
           type="button"
@@ -103,9 +103,9 @@ export function EmptyState({
   children?: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-10 text-center">
-      <h2 className="text-lg font-semibold text-zinc-800">{title}</h2>
-      {hint ? <p className="mt-2 text-sm text-zinc-500">{hint}</p> : null}
+    <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center">
+      <h2 className="text-lg font-semibold text-primary">{title}</h2>
+      {hint ? <p className="text-muted mt-2 text-sm">{hint}</p> : null}
       {children ? (
         <div className="mt-5 flex justify-center">{children}</div>
       ) : null}
@@ -125,7 +125,7 @@ export function Stars({
   const rounded = Math.round(rating * 2) / 2;
 
   return (
-    <span className="inline-flex items-center gap-1 text-amber-500">
+    <span className="inline-flex items-center gap-1 text-accent">
       <span aria-hidden="true" className="tracking-tight">
         {[1, 2, 3, 4, 5].map((star) => (
           <span key={star}>
@@ -138,7 +138,7 @@ export function Stars({
         {typeof count === "number" ? ` from ${count} reviews` : ""}
       </span>
       {!compact ? (
-        <span className="text-xs text-zinc-500">
+        <span className="text-muted text-xs">
           {rating > 0 ? rating.toFixed(1) : "—"}
           {typeof count === "number" ? ` (${count})` : ""}
         </span>
@@ -160,9 +160,9 @@ export function Price({
 
   return (
     <span className={`inline-flex flex-wrap items-baseline gap-2 ${className}`}>
-      <span className="text-base font-bold text-zinc-900">{money(amount)}</span>
+      <span className="text-base font-bold text-primary">{money(amount)}</span>
       {compareAt !== null && compareAt !== undefined && compareAt > amount ? (
-        <span className="text-xs text-zinc-400 line-through">
+        <span className="text-muted text-xs line-through">
           {money(compareAt)}
         </span>
       ) : null}
@@ -171,23 +171,23 @@ export function Price({
 }
 
 const badgeTones: Record<string, string> = {
-  emerald: "bg-emerald-100 text-emerald-800",
-  amber: "bg-amber-100 text-amber-800",
-  red: "bg-red-100 text-red-800",
-  zinc: "bg-zinc-100 text-zinc-700",
-  blue: "bg-sky-100 text-sky-800",
+  success: "bg-success/10 text-success",
+  accent: "bg-accent/10 text-accent",
+  error: "bg-error/10 text-error",
+  muted: "bg-background text-muted",
+  primary: "bg-background text-primary",
 };
 
 export function Badge({
   children,
-  tone = "zinc",
+  tone = "muted",
 }: {
   children: ReactNode;
   tone?: keyof typeof badgeTones;
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${badgeTones[tone] ?? badgeTones.zinc}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${badgeTones[tone] ?? badgeTones.muted}`}
     >
       {children}
     </span>
@@ -200,22 +200,21 @@ export function statusTone(status: string): keyof typeof badgeTones {
     case "confirmed":
     case "approved":
     case "active":
-      return "emerald";
+      return "success";
     case "pending":
     case "processing":
     case "picked_up":
     case "in_transit":
     case "out_for_delivery":
-      return "amber";
+    case "shipped":
+      return "accent";
     case "cancelled":
     case "failed":
     case "rejected":
     case "suspended":
-      return "red";
-    case "shipped":
-      return "blue";
+      return "error";
     default:
-      return "zinc";
+      return "muted";
   }
 }
 
@@ -230,13 +229,13 @@ export function SectionHeader({
 }) {
   return (
     <div className="mb-5 flex items-end justify-between gap-4">
-      <h2 className="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl">
+      <h2 className="text-xl font-bold tracking-tight text-primary sm:text-2xl">
         {title}
       </h2>
       {href ? (
         <Link
           href={href}
-          className="text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+          className="text-sm font-semibold text-accent hover:text-accent-hover"
         >
           {linkLabel ?? "View all"} →
         </Link>
@@ -273,7 +272,7 @@ export function Pagination({
       >
         Previous
       </button>
-      <span className="text-sm text-zinc-600">
+      <span className="text-muted text-sm">
         {label ? label(page, lastPage) : `Page ${page} of ${lastPage}`}
       </span>
       <button
@@ -350,8 +349,8 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative aspect-square overflow-hidden bg-zinc-100">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <div className="relative aspect-square overflow-hidden bg-background">
         <Link href={`/products/${product.slug}`} aria-label={name}>
           {product.image ? (
             <Image
@@ -362,13 +361,13 @@ export function ProductCard({ product }: { product: Product }) {
               className="object-cover transition duration-300 group-hover:scale-105"
             />
           ) : (
-            <span className="flex h-full items-center justify-center text-sm text-zinc-400">
+            <span className="text-muted flex h-full items-center justify-center text-sm">
               {name}
             </span>
           )}
         </Link>
         {discount > 0 ? (
-          <span className="absolute top-2 left-2 rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
+          <span className="absolute top-2 left-2 rounded-full bg-error px-2 py-0.5 text-xs font-bold text-surface">
             -{discount}%
           </span>
         ) : null}
@@ -377,18 +376,18 @@ export function ProductCard({ product }: { product: Product }) {
           onClick={handleWishlist}
           aria-label={t("nav.wishlist")}
           aria-pressed={saved}
-          className="absolute top-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-zinc-600 shadow-sm transition hover:text-red-600"
+          className="text-muted absolute top-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-surface/90 shadow-sm transition hover:text-error"
         >
           <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
         </button>
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-3">
-        <p className="text-xs text-zinc-500">{product.category?.name ?? " "}</p>
-        <h3 className="line-clamp-2 text-sm font-semibold text-zinc-900">
+        <p className="text-muted text-xs">{product.category?.name ?? " "}</p>
+        <h3 className="line-clamp-2 text-sm font-semibold text-primary">
           <Link
             href={`/products/${product.slug}`}
-            className="hover:text-emerald-700"
+            className="hover:text-accent-hover"
           >
             {name}
           </Link>
@@ -405,18 +404,18 @@ export function ProductCard({ product }: { product: Product }) {
               type="button"
               onClick={handleAdd}
               disabled={adding || mutating}
-              className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60"
+              className="rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-surface transition hover:bg-accent-hover disabled:opacity-60"
             >
               {adding ? "…" : t("product.add_to_cart")}
             </button>
           ) : (
-            <span className="text-xs font-medium text-red-600">
+            <span className="text-xs font-medium text-error">
               {t("product.out_of_stock")}
             </span>
           )}
         </div>
         {available && (variant?.stock ?? 0) <= 5 ? (
-          <p className="text-xs font-medium text-amber-600">
+          <p className="text-xs font-medium text-accent">
             {t("product.low_stock", { count: variant?.stock ?? 0 })}
           </p>
         ) : null}
@@ -437,12 +436,12 @@ export function ProductGrid({ products }: { products: Product[] }) {
 
 export function ProductCardSkeleton() {
   return (
-    <div className="animate-pulse overflow-hidden rounded-xl border border-zinc-200 bg-white">
-      <div className="aspect-square bg-zinc-200" />
+    <div className="animate-pulse overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="aspect-square bg-background" />
       <div className="space-y-2 p-3">
-        <div className="h-3 w-1/3 rounded bg-zinc-200" />
-        <div className="h-4 w-full rounded bg-zinc-200" />
-        <div className="h-5 w-1/2 rounded bg-zinc-200" />
+        <div className="h-3 w-1/3 rounded bg-background" />
+        <div className="h-4 w-full rounded bg-background" />
+        <div className="h-5 w-1/2 rounded bg-background" />
       </div>
     </div>
   );
@@ -464,7 +463,7 @@ export function Breadcrumbs({
   items: { label: string; href?: string }[];
 }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 text-sm text-zinc-500">
+    <nav aria-label="Breadcrumb" className="text-muted mb-4 text-sm">
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((item, index) => (
           <li
@@ -473,11 +472,11 @@ export function Breadcrumbs({
           >
             {index > 0 ? <span aria-hidden="true">/</span> : null}
             {item.href ? (
-              <Link href={item.href} className="hover:text-emerald-700">
+              <Link href={item.href} className="hover:text-accent-hover">
                 {item.label}
               </Link>
             ) : (
-              <span className="text-zinc-700">{item.label}</span>
+              <span className="text-primary">{item.label}</span>
             )}
           </li>
         ))}
