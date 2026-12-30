@@ -7,23 +7,21 @@ import {
 } from "@/types/api";
 
 /**
- * Base URL of the Laravel API.
+ * Base URL of the API.
  *
  * `API_URL` is used for server-side requests (for example inside Docker,
  * where the backend host is `backend`). `NEXT_PUBLIC_API_URL` is the browser
- * fallback.
+ * URL. When neither is set (for example on a Vercel demo without a Laravel
+ * backend), requests fall back to the same-origin mock API route at
+ * `/api/v1` so every feature works without a backend.
  */
 export function getApiBaseUrl(): string {
-  return (
-    process.env.API_URL ??
-    process.env.NEXT_PUBLIC_API_URL ??
-    "http://localhost:8000/api/v1"
-  );
+  return process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "/api/v1";
 }
 
 /** Base URL that the browser uses. */
 export function getPublicApiBaseUrl(): string {
-  return process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
+  return process.env.NEXT_PUBLIC_API_URL ?? "/api/v1";
 }
 
 export class ApiError extends Error {

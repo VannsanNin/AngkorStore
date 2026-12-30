@@ -82,8 +82,7 @@ function ProductsBrowser() {
   useEffect(() => {
     const abortController = new AbortController();
 
-    const apiUrl =
-      process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "/api/v1";
     fetch(`${apiUrl}/products${query}`, {
       signal: abortController.signal,
       cache: "no-store",
