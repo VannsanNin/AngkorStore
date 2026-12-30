@@ -26,7 +26,8 @@ class CategoryController extends Controller
         $data = $this->validated($request);
         $data['slug'] ??= Str::slug($data['name']);
 
-        $category = ProductCategory::create($data);
+        $category = new ProductCategory($data);
+        $category->save();
         $this->audit->log('category.created', $category, [], $request);
 
         return ApiResponse::success($category, status: 201);
@@ -41,7 +42,8 @@ class CategoryController extends Controller
             $data['slug'] = Str::slug($data['name']);
         }
 
-        $category->update($data);
+        $category->fill($data);
+        $category->save();
         $this->audit->log('category.updated', $category, [], $request);
 
         return ApiResponse::success($category->fresh());

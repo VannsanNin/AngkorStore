@@ -28,18 +28,20 @@ class BrandController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:190'],
             'slug' => ['nullable', 'string', 'max:190', 'unique:brands,slug'],
-            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'is_active' => ['boolean'],
         ]);
 
         if ($request->hasFile('logo')) {
+            $request->validate([
+                'logo' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            ]);
             $data['logo_path'] = $this->images->store($request->file('logo'), 'brands')['path'];
         }
 
         $data['slug'] ??= Str::slug($data['name']);
-        unset($data['logo']);
 
-        $brand = Brand::create($data);
+        $brand = new Brand($data);
+        $brand->save();
         $this->audit->log('brand.created', $brand, [], $request);
 
         return ApiResponse::success($brand, status: 201);
@@ -51,11 +53,13 @@ class BrandController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:190'],
             'slug' => ['nullable', 'string', 'max:190', 'unique:brands,slug,'.$brand->id],
-            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'is_active' => ['boolean'],
         ]);
 
         if ($request->hasFile('logo')) {
+            $request->validate([
+                'logo' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            ]);
             $this->images->delete($brand->logo_path);
             $data['logo_path'] = $this->images->store($request->file('logo'), 'brands')['path'];
         }
@@ -64,8 +68,10 @@ class BrandController extends Controller
             $data['slug'] = Str::slug($data['name']);
         }
 
-        unset($data['logo']);
-        $brand->update($data);
+        if (isset($data['name'], $data['slug'], $data['is_active'])) {
+            $brand->fill($data);
+            $brand->save();
+        }
         $this->audit->log('brand.updated', $brand, [], $request);
 
         return ApiResponse::success($brand->fresh());

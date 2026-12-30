@@ -28,7 +28,8 @@ class CouponController extends Controller
         $data = $this->validated($request);
         $data['code'] = strtoupper($data['code']);
 
-        $coupon = Coupon::create($data);
+        $coupon = new Coupon($data);
+        $coupon->save();
         $this->audit->log('coupon.created', $coupon, [], $request);
 
         return ApiResponse::success($coupon, status: 201);
@@ -40,7 +41,10 @@ class CouponController extends Controller
         $data = $this->validated($request, $coupon->id);
         $data['code'] = strtoupper($data['code']);
 
-        $coupon->update($data);
+        if (isset($data['code'], $data['type'], $data['value'], $data['is_active'])) {
+            $coupon->fill($data);
+            $coupon->save();
+        }
         $this->audit->log('coupon.updated', $coupon, [], $request);
 
         return ApiResponse::success($coupon->fresh());
