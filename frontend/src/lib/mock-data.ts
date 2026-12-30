@@ -27,25 +27,6 @@ import type {
   Variant,
 } from "@/types/store";
 
-const P = (text: string) => {
-  const local: Record<string, string> = {
-    "Galaxy A54": "/images/products/samsung-galaxy-a54.svg",
-    "iPhone 15": "/images/products/iphone-15.svg",
-    "Nike Air Max": "/images/products/nike-air-max-running-shoes.svg",
-    KALLAX: "/images/products/ikea-kallax-shelving-unit.svg",
-    "Dried Mango": "/images/products/organic-dried-mango.svg",
-    Cleanser: "/images/products/loreal-facial-cleanser.svg",
-    Backpack: "/images/products/laptop-backpack.svg",
-    "Bed Sheet": "/images/products/cotton-bed-sheet-set.svg",
-  };
-  return (
-    local[text] ??
-    `/images/products/${text.toLowerCase().replace(/\s+/g, "-")}.svg`
-  );
-};
-
-const thumb = (text: string) => P(text);
-
 export const CATEGORIES: Category[] = [
   {
     id: 1,
@@ -175,7 +156,7 @@ export function PRODUCTS(): Product[] {
       images: [
         {
           id: 1,
-          path: P("Galaxy A54"),
+          path: "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp",
           alt: "Samsung Galaxy A54",
           position: 1,
         },
@@ -210,7 +191,8 @@ export function PRODUCTS(): Product[] {
       compare_at_price: 349,
       currency: "USD",
       stock: 23,
-      image: P("Galaxy A54"),
+      image:
+        "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp",
       rating: 4.5,
       review_count: 12,
       meta_title: "Samsung Galaxy A54 - Buy Online Cambodia",
@@ -231,7 +213,14 @@ export function PRODUCTS(): Product[] {
       is_featured: true,
       category: CATEGORIES[0],
       brand: BRANDS[1],
-      images: [{ id: 2, path: P("iPhone 15"), alt: "iPhone 15", position: 1 }],
+      images: [
+        {
+          id: 2,
+          path: "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp",
+          alt: "iPhone 15",
+          position: 1,
+        },
+      ],
       variants: [
         {
           id: 1003,
@@ -250,7 +239,8 @@ export function PRODUCTS(): Product[] {
       compare_at_price: 849,
       currency: "USD",
       stock: 5,
-      image: P("iPhone 15"),
+      image:
+        "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp",
       rating: 4.8,
       review_count: 24,
       meta_title: "iPhone 15 - Best Price in Cambodia",
@@ -271,7 +261,12 @@ export function PRODUCTS(): Product[] {
       category: CATEGORIES[1],
       brand: BRANDS[2],
       images: [
-        { id: 3, path: P("Nike Air Max"), alt: "Nike Air Max", position: 1 },
+        {
+          id: 3,
+          path: "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp",
+          alt: "Nike Air Max",
+          position: 1,
+        },
       ],
       variants: [
         {
@@ -291,7 +286,8 @@ export function PRODUCTS(): Product[] {
       compare_at_price: null,
       currency: "USD",
       stock: 20,
-      image: P("Nike Air Max"),
+      image:
+        "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp",
       rating: 4.2,
       review_count: 7,
       meta_title: "Nike Air Max Running Shoes",
@@ -311,7 +307,14 @@ export function PRODUCTS(): Product[] {
       is_featured: false,
       category: CATEGORIES[2],
       brand: BRANDS[3],
-      images: [{ id: 4, path: P("KALLAX"), alt: "IKEA KALLAX", position: 1 }],
+      images: [
+        {
+          id: 4,
+          path: "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp",
+          alt: "IKEA KALLAX",
+          position: 1,
+        },
+      ],
       variants: [
         {
           id: 1005,
@@ -330,7 +333,8 @@ export function PRODUCTS(): Product[] {
       compare_at_price: 69,
       currency: "USD",
       stock: 6,
-      image: P("KALLAX"),
+      image:
+        "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp",
       rating: 4.6,
       review_count: 9,
       meta_title: "IKEA KALLAX Shelving Unit",
@@ -350,7 +354,12 @@ export function PRODUCTS(): Product[] {
       category: CATEGORIES[3],
       brand: null,
       images: [
-        { id: 5, path: P("Dried Mango"), alt: "Dried Mango", position: 1 },
+        {
+          id: 5,
+          path: "https://cdn.dummyjson.com/product-images/groceries/apple/1.webp",
+          alt: "Dried Mango",
+          position: 1,
+        },
       ],
       variants: [
         {
@@ -370,7 +379,7 @@ export function PRODUCTS(): Product[] {
       compare_at_price: null,
       currency: "USD",
       stock: 50,
-      image: P("Dried Mango"),
+      image: "https://cdn.dummyjson.com/product-images/groceries/apple/1.webp",
       rating: 4.0,
       review_count: 4,
       meta_title: "Organic Dried Mango",
@@ -390,7 +399,12 @@ export function PRODUCTS(): Product[] {
       category: CATEGORIES[4],
       brand: BRANDS[4],
       images: [
-        { id: 6, path: P("Cleanser"), alt: "Facial Cleanser", position: 1 },
+        {
+          id: 6,
+          path: "https://cdn.dummyjson.com/product-images/beauty/powder-canister/2.webp",
+          alt: "Facial Cleanser",
+          position: 1,
+        },
       ],
       variants: [
         {
@@ -410,7 +424,8 @@ export function PRODUCTS(): Product[] {
       compare_at_price: 15,
       currency: "USD",
       stock: 30,
-      image: P("Cleanser"),
+      image:
+        "https://cdn.dummyjson.com/product-images/beauty/powder-canister/2.webp",
       rating: 4.3,
       review_count: 11,
       meta_title: "L'Oréal Facial Cleanser",
@@ -431,7 +446,12 @@ export function PRODUCTS(): Product[] {
       category: CATEGORIES[1],
       brand: null,
       images: [
-        { id: 7, path: P("Backpack"), alt: "Laptop Backpack", position: 1 },
+        {
+          id: 7,
+          path: "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
+          alt: "Laptop Backpack",
+          position: 1,
+        },
       ],
       variants: [
         {
@@ -451,7 +471,8 @@ export function PRODUCTS(): Product[] {
       compare_at_price: null,
       currency: "USD",
       stock: 12,
-      image: P("Backpack"),
+      image:
+        "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
       rating: 4.4,
       review_count: 6,
       meta_title: "Laptop Backpack - 15 Inch",
@@ -472,7 +493,12 @@ export function PRODUCTS(): Product[] {
       category: CATEGORIES[2],
       brand: null,
       images: [
-        { id: 8, path: P("Bed Sheet"), alt: "Cotton Bed Sheet", position: 1 },
+        {
+          id: 8,
+          path: "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
+          alt: "Cotton Bed Sheet",
+          position: 1,
+        },
       ],
       variants: [
         {
@@ -492,7 +518,8 @@ export function PRODUCTS(): Product[] {
       compare_at_price: null,
       currency: "USD",
       stock: 18,
-      image: P("Bed Sheet"),
+      image:
+        "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
       rating: 4.1,
       review_count: 5,
       meta_title: "Cotton Bed Sheet Set Queen",

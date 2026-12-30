@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-  <rect width="600" height="600" fill="#0f766e"/>
-  <path d="M180 220 L420 220 L400 380 L160 380 Z" fill="#064e3b" rx="12"/>
-  <text x="300" y="310" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="bold">Laptop</text>
-  <text x="300" y="345" font-family="Arial, sans-serif" font-size="20" fill="#a7f3d0" text-anchor="middle">Backpack</text>
-</svg>

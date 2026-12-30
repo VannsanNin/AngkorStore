@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-  <rect width="600" height="600" fill="#0f766e"/>
-  <rect x="200" y="220" width="200" height="160" fill="#064e3b" rx="8"/>
-  <text x="300" y="300" font-family="Arial, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="bold">L'Oréal</text>
-  <text x="300" y="340" font-family="Arial, sans-serif" font-size="18" fill="#a7f3d0" text-anchor="middle">Cleanser</text>
-</svg>

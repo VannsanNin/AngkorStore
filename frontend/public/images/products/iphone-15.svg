@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-  <rect width="600" height="600" fill="#0f766e"/>
-  <rect x="120" y="120" width="360" height="360" fill="#064e3b" rx="24"/>
-  <text x="300" y="290" font-family="Arial, sans-serif" font-size="36" fill="#ffffff" text-anchor="middle" font-weight="bold">iPhone</text>
-  <text x="300" y="335" font-family="Arial, sans-serif" font-size="26" fill="#a7f3d0" text-anchor="middle">15</text>
-</svg>
