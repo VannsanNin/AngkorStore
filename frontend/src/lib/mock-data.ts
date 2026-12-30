@@ -27,15 +27,24 @@ import type {
   Variant,
 } from "@/types/store";
 
-const P = (text: string) =>
-  `https://placehold.co/600x600/png/0f766e/ffffff?text=${encodeURIComponent(
-    text,
-  )}`;
+const P = (text: string) => {
+  const local: Record<string, string> = {
+    "Galaxy A54": "/images/products/samsung-galaxy-a54.svg",
+    "iPhone 15": "/images/products/iphone-15.svg",
+    "Nike Air Max": "/images/products/nike-air-max-running-shoes.svg",
+    KALLAX: "/images/products/ikea-kallax-shelving-unit.svg",
+    "Dried Mango": "/images/products/organic-dried-mango.svg",
+    Cleanser: "/images/products/loreal-facial-cleanser.svg",
+    Backpack: "/images/products/laptop-backpack.svg",
+    "Bed Sheet": "/images/products/cotton-bed-sheet-set.svg",
+  };
+  return (
+    local[text] ??
+    `/images/products/${text.toLowerCase().replace(/\s+/g, "-")}.svg`
+  );
+};
 
-const thumb = (text: string) =>
-  `https://placehold.co/300x300/png/0f766e/ffffff?text=${encodeURIComponent(
-    text,
-  )}`;
+const thumb = (text: string) => P(text);
 
 export const CATEGORIES: Category[] = [
   {
