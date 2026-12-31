@@ -76,7 +76,7 @@ export default function ContactPage() {
         >
           {sent ? (
             <p
-              className="mb-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+              className="mb-4 rounded-lg bg-accent/10 px-4 py-3 text-sm text-accent"
               role="status"
             >
               {t("contact.sent")}
@@ -190,7 +190,7 @@ export default function ContactPage() {
             </span>
             <a
               href={`mailto:${settings?.store.email ?? "support@angkorstore.test"}`}
-              className="font-medium text-emerald-700 hover:underline"
+              className="font-medium text-accent-hover hover:underline"
             >
               {settings?.store.email ?? "support@angkorstore.test"}
             </a>

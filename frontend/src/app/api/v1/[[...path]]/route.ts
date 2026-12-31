@@ -55,8 +55,8 @@ const wishlists = new Map<number, Set<number>>(); // userId -> productIds
 const addresses = new Map<number, Address[]>(); // userId -> addresses
 const orders: Order[] = [];
 
-let nextCartItemId = 1000;
-let nextOrderId = 1000;
+const nextCartItemId = 1000;
+const nextOrderId = 1000;
 
 function getPath(req: NextRequest): string[] {
   const url = new URL(req.url);

@@ -144,9 +144,17 @@ export function Header() {
             aria-controls="mobile-nav"
             aria-label="Toggle navigation"
           >
-            <span aria-hidden="true" className="text-lg">
-              {menuOpen ? "✕" : "☰"}
-            </span>
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 12h2M12 3h2M21 12h2" />
+            </svg>
           </button>
 
           <Link
@@ -294,9 +302,17 @@ export function Header() {
               className="relative grid h-10 w-10 place-items-center rounded-lg text-primary hover:bg-background"
               aria-label={`${t("nav.cart")} (${itemCount})`}
             >
-              <span aria-hidden="true" className="text-lg">
-                🛒
-              </span>
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M22 2L11 13M2 7l10 5 10-5-10-5z" />
+              </svg>
               {itemCount > 0 ? <BadgeCount value={itemCount} /> : null}
             </Link>
           </div>

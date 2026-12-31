@@ -179,7 +179,7 @@ export default function AccountOrderDetailPage() {
             <dd>{money(order.subtotal)}</dd>
           </div>
           {order.discount_total > 0 ? (
-            <div className="flex justify-between text-emerald-700">
+            <div className="flex justify-between text-accent">
               <dt>{t("cart.discount")}</dt>
               <dd>− {money(order.discount_total)}</dd>
             </div>

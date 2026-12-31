@@ -124,14 +124,44 @@ export function Stars({
 }) {
   const rounded = Math.round(rating * 2) / 2;
 
+  const getStarSvg = (full: boolean, half: boolean) => {
+    if (full) {
+      return (
+        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.78 7-8 7A9.933 9.933 0 0 1 2 8.5C2 5.42 4.42 2 7.5 2 9.84 2 11.33 3.09 12 5.35z" />
+        </svg>
+      );
+    }
+    if (half) {
+      return (
+        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 12.28 2 8.5 2 8.5 7.5 7.5 7.5c0-1.12-.37-2.22-.95-3.07L8.5 5.84c-.18-.37-.45-.54-.78-.54-.33 0-.66.13-.78.54L5.4 8.42c-.37-.36-.93-.74-1.53-1.12L3.48 5c-.36-.37-.78-.7-1.13-1.07-.16-.16-.08-.41.02-.59l2.17-2.17c.29-.3.76-.3 1.06.02.3.33.51.7.57 1.07l2.1 2.1z" />
+        </svg>
+      );
+    }
+    return (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.5C6.48 2.5 2 6.48 2 12.5s4.48 10 10 10 10-4.48 10-10S17.52 2.5 12 2.5zM12 6.82L6.7 2.5C6.16 2.2 5.5 2.5 5.5 3.05s.66.85.92 1.23l3.02 3.55L12 6.82zM12 14.8c2.17 0 4-1.08 4-3.86s-1.83-3.86-4-3.86S8 12.63 8 14.8c0 2.78 1.79 4.86 4 5.12z" />
+      </svg>
+    );
+  };
+
   return (
     <span className="inline-flex items-center gap-1 text-accent">
       <span aria-hidden="true" className="tracking-tight">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <span key={star}>
-            {rounded >= star ? "★" : rounded >= star - 0.5 ? "★" : "☆"}
-          </span>
-        ))}
+        {[1, 2, 3, 4, 5].map((star) => {
+          const isFull = rounded >= star;
+          const isHalf = rounded >= star - 0.5 && !isFull;
+          return (
+            <span key={star}>
+              {isFull
+                ? getStarSvg(true, false)
+                : isHalf
+                  ? getStarSvg(false, true)
+                  : getStarSvg(false, false)}
+            </span>
+          );
+        })}
       </span>
       <span className="sr-only">
         {rating.toFixed(1)} out of 5 stars
@@ -350,7 +380,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative aspect-square overflow-hidden bg-background">
+      <div className="relative aspect-[3/4] overflow-hidden bg-background">
         <Link href={`/products/${product.slug}`} aria-label={name}>
           {product.image ? (
             <Image
@@ -371,6 +401,12 @@ export function ProductCard({ product }: { product: Product }) {
             -{discount}%
           </span>
         ) : null}
+        {product.compare_at_price &&
+          product.compare_at_price > product.price && (
+            <span className="absolute top-2 right-2 rounded-full bg-accent/90 px-2 py-0.5 text-xs font-bold text-accent">
+              Deal
+            </span>
+          )}
         <button
           type="button"
           onClick={handleWishlist}

@@ -213,7 +213,7 @@ export default function AddressesPage() {
                       is_default_billing: address.is_default_billing,
                     });
                   }}
-                  className="text-xs font-semibold text-emerald-700 hover:underline"
+                  className="text-xs font-semibold text-accent-hover hover:underline"
                 >
                   {t("account.edit")}
                 </button>
@@ -241,7 +241,7 @@ export default function AddressesPage() {
             </address>
             <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
               {address.is_default_shipping ? (
-                <span className="rounded bg-emerald-50 px-2 py-0.5 font-medium text-emerald-800">
+                <span className="rounded bg-accent/10 px-2 py-0.5 font-medium text-accent">
                   {t("account.default_shipping")}
                 </span>
               ) : null}
@@ -429,7 +429,7 @@ export default function AddressesPage() {
                     is_default_shipping: event.target.checked,
                   })
                 }
-                className="h-4 w-4 rounded border-zinc-300 text-emerald-700"
+                className="h-4 w-4 rounded border-zinc-300 text-accent-hover"
               />
               {t("account.default_shipping")}
             </label>
@@ -440,7 +440,7 @@ export default function AddressesPage() {
                 onChange={(event) =>
                   setForm({ ...form, is_default_billing: event.target.checked })
                 }
-                className="h-4 w-4 rounded border-zinc-300 text-emerald-700"
+                className="h-4 w-4 rounded border-zinc-300 text-accent-hover"
               />
               {t("account.default_billing")}
             </label>

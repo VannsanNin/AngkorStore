@@ -83,7 +83,7 @@ export default function AccountOrdersPage() {
                     <td className="px-4 py-3 font-semibold text-zinc-900">
                       <Link
                         href={`/account/orders/${order.number}`}
-                        className="hover:text-emerald-700"
+                        className="hover:text-accent-hover"
                       >
                         {order.number}
                       </Link>

@@ -82,7 +82,7 @@ export default function AccountOverviewPage() {
           </h2>
           <Link
             href="/account/orders"
-            className="text-sm font-semibold text-emerald-700 hover:underline"
+            className="text-sm font-semibold text-accent-hover"
           >
             {t("home.view_all")} →
           </Link>

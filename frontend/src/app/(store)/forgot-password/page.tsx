@@ -79,7 +79,7 @@ function ForgotPasswordForm() {
 
         {message ? (
           <p
-            className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+            className="mt-4 rounded-lg bg-accent/10 px-4 py-3 text-sm text-accent"
             role="status"
           >
             {message}
@@ -172,7 +172,7 @@ function ForgotPasswordForm() {
         <p className="mt-5 text-center text-sm text-zinc-600">
           <Link
             href="/login"
-            className="font-semibold text-emerald-700 hover:underline"
+            className="font-semibold text-accent-hover hover:underline"
           >
             {t("nav.login")}
           </Link>

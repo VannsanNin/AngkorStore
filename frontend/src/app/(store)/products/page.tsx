@@ -61,6 +61,7 @@ function ProductsBrowser() {
     readFilters(searchParams),
   );
   const [showFilters, setShowFilters] = useState(false);
+  const [deals, setDeals] = useState<Record<string, boolean> | null>(null);
 
   const query = useMemo(() => buildQuery(searchParams), [searchParams]);
   const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
@@ -93,6 +94,18 @@ function ProductsBrowser() {
         setProducts(json.data ?? []);
         setProductsMeta(json.meta ?? null);
         setProductsLoading(false);
+
+        // Filter deals (products on sale - compare_at_price > price)
+        const deals: Record<string, boolean> = {};
+        (json.data ?? []).forEach((product: Product) => {
+          const hasDiscount =
+            product.compare_at_price &&
+            product.compare_at_price > product.price;
+          if (hasDiscount) {
+            deals[product.slug] = true;
+          }
+        });
+        setDeals(deals);
       })
       .catch((err) => {
         if (err instanceof DOMException && err.name === "AbortError") return;
@@ -197,6 +210,15 @@ function ProductsBrowser() {
           >
             {t("products.filters")}{" "}
             {activeFilters.length > 0 ? `(${activeFilters.length})` : ""}
+          </button>
+          <button
+            type="button"
+            className="relative -bottom-1 rounded-lg bg-surface px-3 py-1.5 text-sm font-medium text-primary after:absolute after:-top-1 after:right-1 after:text-xs after:content-['🔥'] hover:bg-accent/10"
+            onClick={() => setDeals((prev) => (prev === null ? {} : !prev))}
+            aria-label="Show deals"
+          >
+            {t("products.deals")}
+            {deals ? `(${Object.keys(deals).length})` : ""}
           </button>
 
           <label htmlFor="sort" className="sr-only">
@@ -389,7 +411,7 @@ function ProductsBrowser() {
                     in_stock: event.target.checked,
                   }))
                 }
-                className="h-4 w-4 rounded border-zinc-300 text-emerald-700 focus:ring-emerald-500"
+                className="h-4 w-4 rounded border-zinc-300 text-accent-hover focus:ring-accent/50"
               />
               {t("products.in_stock")}
             </label>

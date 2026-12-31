@@ -164,7 +164,7 @@ function TrackOrderForm() {
               {result.status_history.map((history, index) => (
                 <li key={index} className="flex gap-3">
                   <span
-                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-600"
+                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent"
                     aria-hidden="true"
                   />
                   <div>

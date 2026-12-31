@@ -112,7 +112,7 @@ function CheckoutComplete() {
       <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="text-center">
           <span
-            className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-100 text-2xl"
+            className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent/10 text-2xl"
             aria-hidden="true"
           >
             ✓
@@ -182,7 +182,7 @@ function CheckoutComplete() {
                 <dd>{money(order.subtotal)}</dd>
               </div>
               {order.discount_total > 0 ? (
-                <div className="flex justify-between text-emerald-700">
+                <div className="flex justify-between text-accent">
                   <dt>{t("cart.discount")}</dt>
                   <dd>− {money(order.discount_total)}</dd>
                 </div>
@@ -211,7 +211,7 @@ function CheckoutComplete() {
             {t("checkout.login_hint")}{" "}
             <Link
               href={`/login?next=/checkout/complete?order=${orderNumber}`}
-              className="font-semibold text-emerald-700 underline"
+              className="font-semibold text-accent-hover underline"
             >
               {t("nav.login")}
             </Link>

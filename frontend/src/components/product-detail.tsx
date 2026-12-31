@@ -176,7 +176,7 @@ export function ProductDetail({ slug }: { slug: string }) {
 
       <div className="grid gap-8 lg:grid-cols-2">
         <div>
-          <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-surface">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-surface">
             {mainImage ? (
               <Image
                 src={imageUrl(mainImage.path) ?? ""}
@@ -272,29 +272,58 @@ export function ProductDetail({ slug }: { slug: string }) {
               <div className="mt-2 flex flex-wrap gap-2">
                 {variants.map((item) => {
                   const selected = item.id === variant?.id;
-                  const label =
-                    item.name ??
-                    Object.values(item.option_values ?? {}).join(" / ") ??
-                    item.sku;
+                  const optionValues = item.option_values ?? {};
+                  const color = optionValues.color ?? null;
+                  const size = optionValues.size ?? null;
 
                   return (
-                    <button
+                    <div
                       key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setVariantId(item.id);
-                        setQuantity(1);
-                      }}
-                      aria-pressed={selected}
-                      disabled={(item.stock ?? 0) <= 0}
-                      className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
-                        selected
-                          ? "border-accent bg-accent/10 text-accent"
-                          : "border-border bg-surface text-primary hover:border-accent"
-                      } disabled:cursor-not-allowed disabled:opacity-40`}
+                      className="group flex items-center gap-2"
                     >
-                      {label}
-                    </button>
+                      {/* Color swatch */}
+                      {color ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVariantId(item.id);
+                            setQuantity(1);
+                          }}
+                          disabled={(item.stock ?? 0) <= 0}
+                          className={
+                            selected &&
+                            color === (variant?.option_values?.color ?? "")
+                              ? "h-6 w-6 rounded-full border-surface bg-accent"
+                              : "h-6 w-6 flex-shrink-0 rounded-full border-border"
+                          }
+                          aria-pressed={selected}
+                        >
+                          <span
+                            className={
+                              selected
+                                ? "h-3 w-3 rounded-full opacity-100"
+                                : "h-3 w-3 rounded-full opacity-50"
+                            }
+                            style={{ backgroundColor: color }}
+                          />
+                        </button>
+                      ) : null}
+
+                      {/* Size selector */}
+                      {size ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVariantId(item.id);
+                            setQuantity(1);
+                          }}
+                          disabled={(item.stock ?? 0) <= 0}
+                          className={`rounded-lg px-3 py-1 text-sm font-medium transition ${selected ? "bg-accent/10 text-accent" : "bg-surface text-primary hover:bg-accent"} disabled:cursor-not-allowed disabled:opacity-60`}
+                        >
+                          {size}
+                        </button>
+                      ) : null}
+                    </div>
                   );
                 })}
               </div>
@@ -355,7 +384,18 @@ export function ProductDetail({ slug }: { slug: string }) {
               disabled={!available || mutating}
               className={`${buttonPrimary} flex-1 sm:flex-none`}
             >
-              🛒 {t("product.add_to_cart")}
+              <svg
+                className="mr-2 h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M22 2L11 13M2 7l10 5 10-5-10-5z" />
+              </svg>
+              {t("product.add_to_cart")}
             </button>
             <button
               type="button"
@@ -372,6 +412,15 @@ export function ProductDetail({ slug }: { slug: string }) {
               aria-label={t("nav.wishlist")}
               className={`${buttonSecondary} ${saved ? "text-error" : ""}`}
             >
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.78 7-8 7A9.933 9.933 0 0 1 2 8.5C2 5.42 4.42 2 7.5 2 9.84 2 11.33 3.09 12 5.35z" />
+                <path d="M12 4.5c1.38 0 2.62.97 3.57 2.43C17.43 7.07 20 9.46 20 12.5 20 15.53 17.58 14.5 12 18S9 15.53 9 12.5S6.57 7.07 7.93 4.5z" />
+              </svg>
               {saved ? "♥" : "♡"} {t("nav.wishlist")}
             </button>
           </div>
@@ -490,6 +539,21 @@ export function ProductDetail({ slug }: { slug: string }) {
           <ProductGrid products={data.related.slice(0, 4)} />
         </section>
       ) : null}
+      <footer className="mt-8 sm:mt-0 sm:hidden">
+        <div className="sticky bottom-0 border-t border-border bg-surface p-4">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => handleAdd(false)}
+              disabled={!available || mutating}
+              className={`${buttonPrimary} flex-1`}
+            >
+              {t("product.add_to_cart")}
+            </button>
+            <span className="font-medium text-accent">{quantity}×</span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
